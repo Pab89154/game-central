@@ -11,12 +11,15 @@
   .slots{display:flex;gap:.6rem;align-items:center;justify-content:center}
   .slot{width:84px;height:84px;border-radius:18px;border:3px dashed var(--ocean);background:var(--surface-hover);display:flex;align-items:center;justify-content:center;font-size:2.6rem}
   .plus{font-size:1.8rem;font-weight:900;color:var(--text-muted)}
-  .result{font-size:4.2rem;text-align:center;line-height:1.15;min-height:88px}
+  .result{display:flex;align-items:center;justify-content:center;min-height:170px}
+  .result img{width:170px;height:170px;animation:pop .35s ease-out}
+  @keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
   .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem;width:min(100%,440px)}
   .palette button{font-size:1.7rem;padding:.5rem 0;border-radius:12px;border:2px solid transparent;background:var(--surface-hover);cursor:pointer}
   .palette button.picked{border-color:var(--neon-green);background:rgba(57,255,20,.12)}
   .score-bar{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;font-weight:600;color:var(--text-muted)}
   .score-bar span{color:var(--neon-blue)}
+  .creations img{width:52px;height:52px}
   .creations{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;font-size:1.5rem;max-width:460px}
   .hint{color:var(--text-muted);font-size:.85rem;text-align:center}
 </style>
@@ -36,11 +39,12 @@
     <button class="btn btn-secondary" type="button" id="clearBtn">Clear</button>
   </div>
   <div class="creations" id="creations" aria-label="Your creations"></div>
-  <p class="hint">Some mixes have a surprise recipe. Others make a brand-new mashup!</p>
+  <p class="hint">Every pair blends into a new picture. Some are secret recipes!</p>
 </div>
 </main></div>
+<script src="mixer.js"></script>
 <script>
-var PALETTE=["😀","😋","🐶","🐱","🐷","🐮","🐔","🍕","🍔","🍎","🍓","🍌","🥑","🌶️","🔥","💧","⭐","❤️","🐰","🦊","🐼","🐙","🦄","🌈"];
+var PALETTE=["😀","😋","🐶","🐱","🐷","🐮","🐔","🍕","🍔","🍎","🍓","🍌","🥑","🌶️","🔥","💧","⭐","❤️","🐰","🦊","🐼","🐙","🦄","🌈","🐵","🎵"];
 var RECIPES={
 "🐶|🔥":"🌭 Hot Dog Hero","🍕|😋":"😋 Pizza Party Face","🐱|❤️":"😻 Heart-Eyes Cat","🐶|❤️":"🥰 Puppy Love",
 "🍎|🔥":"🥧 Apple Pie","🍓|⭐":"✨ Starberry Sparkle","🍌|🐵":"🐵 Banana Monkey","🐮|🍔":"🍔 Burger Time",
@@ -51,21 +55,24 @@ var RECIPES={
 var picks=[],creations=[];
 var statusEl=document.getElementById("status"),paletteEl=document.getElementById("palette");
 function key(a,b){return [a,b].sort().join("|");}
+// Store recipes under the same sorted key that mix() looks up, so pick order never matters.
+Object.keys(RECIPES).forEach(function(k){var p=k.split("|");RECIPES[key(p[0],p[1])]=RECIPES[k];});
 PALETTE.forEach(function(e){var b=document.createElement("button");b.type="button";b.textContent=e;b.setAttribute("aria-label","Pick "+e);b.addEventListener("click",function(){pick(e,b);});paletteEl.appendChild(b);});
 function pick(e,btn){
- if(picks.length>=2){clearPicks();}
+ if(picks.length!==1){clearPicks();}
  picks.push(e);
  if(picks.length===1){document.getElementById("slotA").textContent=e;btn.classList.add("picked");statusEl.textContent="Good choice! Pick one more.";}
  else{document.getElementById("slotB").textContent=e;btn.classList.add("picked");statusEl.textContent="Ready — tap Mix!";}
 }
 function clearPicks(){picks=[];document.getElementById("slotA").textContent="?";document.getElementById("slotB").textContent="?";document.getElementById("result").textContent="";paletteEl.querySelectorAll("button").forEach(function(b){b.classList.remove("picked");});statusEl.textContent="Pick two emojis, then tap Mix!";}
+function picture(src,name){var i=document.createElement("img");i.src=src;i.alt=name;i.title=name;return i;}
 function mix(){
  if(picks.length<2){statusEl.textContent="Pick two emojis first!";return;}
- var a=picks[0],b=picks[1],recipe=RECIPES[key(a,b)],out,name;
- if(recipe){var parts=recipe.split(" ");out=parts[0];name=parts.slice(1).join(" ");statusEl.textContent="🎉 Recipe found: "+name+"!";}
- else{out=a+b;name="Mashup";statusEl.textContent="✨ New mashup: "+a+" + "+b+"!";}
- document.getElementById("result").textContent=out;
- if(creations.indexOf(out)===-1){creations.push(out);var s=document.createElement("span");s.textContent=out;document.getElementById("creations").appendChild(s);document.getElementById("count").textContent=creations.length;}
+ var a=picks[0],b=picks[1],id=key(a,b),recipe=RECIPES[id],name=EmojiMixer.name(a,b),src=EmojiMixer.draw(a,b);
+ if(recipe){name=recipe.split(" ").slice(1).join(" ");statusEl.textContent="🎉 Secret recipe: "+recipe+(/!$/.test(recipe)?"":"!");}
+ else statusEl.textContent="✨ You made: "+name+"!";
+ var resultEl=document.getElementById("result");resultEl.innerHTML="";resultEl.appendChild(picture(src,name));
+ if(creations.indexOf(id)===-1){creations.push(id);document.getElementById("creations").appendChild(picture(src,name));document.getElementById("count").textContent=creations.length;}
  picks=[];
 }
 document.getElementById("mixBtn").addEventListener("click",mix);

@@ -9,8 +9,10 @@
     <link rel="stylesheet" href="../shared.css" />
     <style>
       .main { max-width: 680px; }
-      .top-row { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
-      .pile-group { display: flex; gap: 0.35rem; }
+      #game { width: 100%; max-width: 384px; margin: 0 auto; }
+      .top-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; margin-bottom: 0.75rem; }
+      .pile-group { display: contents; }
+      .pile-group + .pile-group .slot:first-child { grid-column: 4; }
       .tableau { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; min-height: 200px; }
       .slot {
         min-height: 70px; border: 2px dashed rgba(0,217,255,0.3); border-radius: 8px;
@@ -21,9 +23,10 @@
       .card {
         width: 100%; max-width: 48px; aspect-ratio: 5/7; border-radius: 6px;
         border: 2px solid var(--neon-blue); background: var(--surface);
-        font-size: 0.6rem; font-weight: 700; display: flex; flex-direction: column;
-        align-items: center; justify-content: center; position: absolute; left: 0;
+        font-size: 0.85rem; font-weight: 700; display: flex; flex-direction: column;
+        align-items: center; justify-content: flex-start; line-height: 1.2; position: absolute; left: 0;
       }
+      .card.highlight { border-color: var(--neon-green); box-shadow: 0 0 0 2px var(--neon-green); }
       .card.red { color: var(--neon-pink); }
       .card.down {
         background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
@@ -107,7 +110,7 @@
         } else if(dest.k==="t"){
           if(canTab(cards, dest.i)) { cards.forEach(function(c){ tableau[dest.i].push(c); }); ok=true; }
         }
-        if(!ok) return;
+        if(!ok){ pick = null; render(); return; }
         if(pick.from.k==="w") waste.pop();
         else if(pick.from.k==="t") tableau[pick.from.i].splice(pick.from.i2, cards.length);
         else if(pick.from.k==="f") foundation[pick.from.i].pop();
@@ -133,7 +136,7 @@
         var st = document.createElement("div"); st.className = "slot";
         st.innerHTML = '<div class="card down"></div>';
         st.onclick = function(){
-          if(stock.length) waste.push(stock.pop());
+          if(stock.length){ var drawn = stock.pop(); drawn.up = true; waste.push(drawn); }
           else if(waste.length){ stock = waste.reverse(); waste=[]; }
           pick=null; render();
         };
@@ -164,9 +167,10 @@
         var tab = document.createElement("div"); tab.className = "tableau";
         tableau.forEach(function(pile,ci){
           var col = document.createElement("div"); col.className = "slot col-slot";
+          col.style.minHeight = (pile.length*22+60)+"px";
           pile.forEach(function(c,idx){
             var ce = elCard(c, pick&&pick.from.k==="t"&&pick.from.i===ci&&idx>=pick.from.i2);
-            ce.style.top = (idx*16)+"px"; ce.style.zIndex = idx;
+            ce.style.top = (idx*22)+"px"; ce.style.zIndex = idx;
             if(c.up){
               ce.onclick = (function(ii){ return function(ev){
                 ev.stopPropagation();
