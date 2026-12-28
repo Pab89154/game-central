@@ -51,6 +51,34 @@
         border-color: var(--neon-green);
         box-shadow: 0 0 12px rgba(57, 255, 20, 0.35);
       }
+
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+
+      .options[hidden] {
+        display: none;
+      }
+
+      .option-btn {
+        background: var(--surface-hover);
+        color: var(--text);
+        border: 2px solid var(--ocean);
+        border-radius: 999px;
+        padding: 0.5rem 1rem;
+        font-family: inherit;
+        font-size: 0.95rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .option-btn[aria-pressed="true"] {
+        background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+        border-color: transparent;
+      }
     </style>
   </head>
   <body>
@@ -64,7 +92,16 @@
         </header>
 
         <div class="game-panel">
-          <p class="status" id="status">Player X's turn</p>
+          <div class="options" id="modes" role="group" aria-label="Who do you want to play?">
+            <button class="option-btn" type="button" data-value="friend" aria-pressed="true">👫 2 Players</button>
+            <button class="option-btn" type="button" data-value="ai" aria-pressed="false">🤖 Play vs AI</button>
+          </div>
+          <div class="options" id="levels" role="group" aria-label="AI difficulty" hidden>
+            <button class="option-btn" type="button" data-value="easy" aria-pressed="false">Easy</button>
+            <button class="option-btn" type="button" data-value="medium" aria-pressed="true">Medium</button>
+            <button class="option-btn" type="button" data-value="hard" aria-pressed="false">Hard</button>
+          </div>
+          <p class="status" id="status" aria-live="polite">Player X's turn</p>
           <div class="board" id="board" role="grid" aria-label="Tic-tac-toe board"></div>
           <button class="btn btn-secondary" id="restart" type="button">Play again</button>
         </div>
@@ -76,6 +113,13 @@
       const statusEl = document.getElementById("status");
       const restartBtn = document.getElementById("restart");
 
+      const modesEl = document.getElementById("modes");
+      const levelsEl = document.getElementById("levels");
+
+      const HUMAN = "X";
+      const AI = "O";
+      const AI_DELAY = 500;
+
       const WIN_LINES = [
         [0, 1, 2], [3, 4, 5], [6, 7, 8],
         [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -85,6 +129,23 @@
       let board = Array(9).fill("");
       let currentPlayer = "X";
       let gameOver = false;
+      let mode = "friend";
+      let level = "medium";
+      let aiTimer = null;
+
+      function isAiTurn() {
+        return mode === "ai" && currentPlayer === AI && !gameOver;
+      }
+
+      function turnText() {
+        if (mode === "ai") return currentPlayer === HUMAN ? "Your turn! You are X" : "AI is thinking…";
+        return "Player " + currentPlayer + "'s turn";
+      }
+
+      function winText(winner) {
+        if (mode === "ai") return winner === HUMAN ? "You win! 🎉" : "AI wins! Try again 🤖";
+        return "Player " + winner + " wins! 🎉";
+      }
 
       function render() {
         boardEl.innerHTML = "";
@@ -93,9 +154,11 @@
           cell.className = "cell" + (value ? " " + value.toLowerCase() : "");
           cell.type = "button";
           cell.textContent = value;
-          cell.disabled = gameOver || value !== "";
+          cell.disabled = gameOver || value !== "" || isAiTurn();
           cell.setAttribute("aria-label", "Cell " + (index + 1) + (value ? ", " + value : ", empty"));
-          cell.addEventListener("click", () => play(index));
+          cell.addEventListener("click", () => {
+            if (!isAiTurn()) play(index);
+          });
           boardEl.appendChild(cell);
         });
       }
@@ -130,24 +193,102 @@
             statusEl.textContent = "It's a tie!";
           } else {
             highlightWin(result.line);
-            statusEl.textContent = "Player " + result.winner + " wins! 🎉";
+            statusEl.textContent = winText(result.winner);
           }
           return;
         }
 
         currentPlayer = currentPlayer === "X" ? "O" : "X";
-        statusEl.textContent = "Player " + currentPlayer + "'s turn";
+        statusEl.textContent = turnText();
         render();
+        if (isAiTurn()) aiTimer = setTimeout(() => play(chooseAiMove()), AI_DELAY);
+      }
+
+      function emptyCells() {
+        return board.map((_, i) => i).filter((i) => board[i] === "");
+      }
+
+      function pickRandom(list) {
+        return list[Math.floor(Math.random() * list.length)];
+      }
+
+      function findWinningMove(player) {
+        return emptyCells().find((i) => {
+          board[i] = player;
+          const result = checkWinner();
+          board[i] = "";
+          return result && result.winner === player;
+        });
+      }
+
+      // Score the board for the AI by trying every way the game could finish.
+      // Quicker wins and slower losses score higher.
+      function minimax(player, depth) {
+        const result = checkWinner();
+        if (result) {
+          if (result.tie) return 0;
+          return result.winner === AI ? 10 - depth : depth - 10;
+        }
+        const scores = emptyCells().map((i) => {
+          board[i] = player;
+          const score = minimax(player === AI ? HUMAN : AI, depth + 1);
+          board[i] = "";
+          return score;
+        });
+        return player === AI ? Math.max(...scores) : Math.min(...scores);
+      }
+
+      function bestMove() {
+        const moves = emptyCells().map((index) => {
+          board[index] = AI;
+          const score = minimax(HUMAN, 1);
+          board[index] = "";
+          return { index, score };
+        });
+        const top = Math.max(...moves.map((m) => m.score));
+        return pickRandom(moves.filter((m) => m.score === top)).index;
+      }
+
+      // Easy: random. Medium: wins or blocks when it can. Hard: never loses.
+      function chooseAiMove() {
+        if (level === "hard") return bestMove();
+        if (level === "medium") {
+          const win = findWinningMove(AI);
+          if (win !== undefined) return win;
+          const block = findWinningMove(HUMAN);
+          if (block !== undefined) return block;
+        }
+        return pickRandom(emptyCells());
+      }
+
+      function setupOptions(groupEl, onPick) {
+        groupEl.addEventListener("click", (e) => {
+          const btn = e.target.closest(".option-btn");
+          if (!btn) return;
+          groupEl.querySelectorAll(".option-btn").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          onPick(btn.dataset.value);
+          reset();
+        });
       }
 
       function reset() {
+        clearTimeout(aiTimer);
         board = Array(9).fill("");
         currentPlayer = "X";
         gameOver = false;
-        statusEl.textContent = "Player X's turn";
+        statusEl.textContent = turnText();
         render();
       }
 
+      setupOptions(modesEl, (value) => {
+        mode = value;
+        levelsEl.hidden = mode !== "ai";
+      });
+      setupOptions(levelsEl, (value) => {
+        level = value;
+      });
       restartBtn.addEventListener("click", reset);
       render();
     </script>
