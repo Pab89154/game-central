@@ -1,16 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="snake" data-motif="🍎🌿">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Snake — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       canvas {
-        border: 3px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 3px solid var(--line);
+        border-radius:0;
         background: var(--panel-dark);
         display: block;
         max-width: 100%;
@@ -27,8 +29,8 @@
 
       .controls button {
         background: var(--surface);
-        border: 2px solid var(--neon-blue);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         font-size: 1.25rem;
         cursor: pointer;
         font-family: inherit;
@@ -46,7 +48,7 @@
 
       .hint {
         color: var(--text-muted);
-        font-size: 0.9rem;
+        font-size:1.08rem;
         text-align: center;
       }
     </style>
@@ -92,10 +94,10 @@
       let snake, direction, nextDirection, food, score, running, loopId;
 
       const COLORS = {
-        snake: "#39FF14",
-        snakeHead: "#00D9FF",
-        food: "#FF2DAA",
-        grid: "rgba(255,255,255,0.06)",
+        snake: "#3d8bff",
+        snakeHead: "#ffe14d",
+        food: "#ff4d5e",
+        grid: "rgba(0,0,0,0.10)",
       };
 
       function borderDistance(x, y) {
@@ -146,7 +148,7 @@
       }
 
       function draw() {
-        ctx.fillStyle = "#060912";
+        ctx.fillStyle = "#9bd35a";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         for (let i = 0; i <= GRID; i++) {
@@ -159,12 +161,23 @@
           ctx.stroke();
         }
 
+        ctx.fillStyle = "#000";
+        ctx.fillRect(food.x * CELL, food.y * CELL, CELL, CELL);
         ctx.fillStyle = COLORS.food;
-        ctx.fillRect(food.x * CELL + 2, food.y * CELL + 2, CELL - 4, CELL - 4);
+        ctx.fillRect(food.x * CELL + 3, food.y * CELL + 3, CELL - 6, CELL - 6);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(food.x * CELL + 4, food.y * CELL + 4, 4, 4);
 
         snake.forEach((seg, i) => {
+          ctx.fillStyle = "#000";
+          ctx.fillRect(seg.x * CELL, seg.y * CELL, CELL, CELL);
           ctx.fillStyle = i === 0 ? COLORS.snakeHead : COLORS.snake;
-          ctx.fillRect(seg.x * CELL + 1, seg.y * CELL + 1, CELL - 2, CELL - 2);
+          ctx.fillRect(seg.x * CELL + 2, seg.y * CELL + 2, CELL - 4, CELL - 4);
+          if (i === 0) {
+            ctx.fillStyle = "#000";
+            ctx.fillRect(seg.x * CELL + CELL / 2 - 5, seg.y * CELL + CELL / 2 - 3, 3, 5);
+            ctx.fillRect(seg.x * CELL + CELL / 2 + 2, seg.y * CELL + CELL / 2 - 3, 3, 5);
+          }
         });
       }
 

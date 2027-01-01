@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="tic-tac-toe" data-motif="❌⭕">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tic-Tac-Toe — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .board {
         display: grid;
@@ -18,8 +20,8 @@
       .cell {
         aspect-ratio: 1;
         background: var(--surface-hover);
-        border: 3px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 3px solid var(--line);
+        border-radius:0;
         font-size: 2.5rem;
         font-weight: 700;
         cursor: pointer;
@@ -30,7 +32,7 @@
       }
 
       .cell:hover:not(:disabled) {
-        background: rgba(0, 217, 255, 0.12);
+        background: rgba(54,191,204,0.30);
         transform: scale(1.03);
       }
 
@@ -47,9 +49,9 @@
       }
 
       .cell.win {
-        background: rgba(57, 255, 20, 0.15);
+        background: rgba(120,190,40,0.38);
         border-color: var(--neon-green);
-        box-shadow: 0 0 12px rgba(57, 255, 20, 0.35);
+        box-shadow: 0 0 0 4px var(--fill-green);
       }
 
       .options {
@@ -66,17 +68,17 @@
       .option-btn {
         background: var(--surface-hover);
         color: var(--text);
-        border: 2px solid var(--ocean);
-        border-radius: 999px;
+        border: 2px solid var(--line);
+        border-radius:0;
         padding: 0.5rem 1rem;
         font-family: inherit;
-        font-size: 0.95rem;
+        font-size:1.14rem;
         font-weight: 700;
         cursor: pointer;
       }
 
       .option-btn[aria-pressed="true"] {
-        background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+        background: var(--fill-pink);
         border-color: transparent;
       }
     </style>
@@ -132,6 +134,8 @@
       let mode = "friend";
       let level = "medium";
       let aiTimer = null;
+      let starter = HUMAN;
+      const lastMoves = {};
 
       function isAiTurn() {
         return mode === "ai" && currentPlayer === AI && !gameOver;
@@ -201,6 +205,10 @@
         currentPlayer = currentPlayer === "X" ? "O" : "X";
         statusEl.textContent = turnText();
         render();
+        scheduleAi();
+      }
+
+      function scheduleAi() {
         if (isAiTurn()) aiTimer = setTimeout(() => play(chooseAiMove()), AI_DELAY);
       }
 
@@ -246,11 +254,23 @@
           return { index, score };
         });
         const top = Math.max(...moves.map((m) => m.score));
-        return pickRandom(moves.filter((m) => m.score === top)).index;
+        return pickFresh(moves.filter((m) => m.score === top).map((m) => m.index));
+      }
+
+      // Pick any of these equally good moves, but not the one the AI made
+      // the last time it saw this same board.
+      function pickFresh(moves) {
+        const key = board.map((cell) => cell || "-").join("");
+        const fresh = moves.filter((i) => i !== lastMoves[key]);
+        const move = pickRandom(fresh.length ? fresh : moves);
+        lastMoves[key] = move;
+        return move;
       }
 
       // Easy: random. Medium: wins or blocks when it can. Hard: never loses.
       function chooseAiMove() {
+        // Every first square is safe with perfect play, so open anywhere.
+        if (emptyCells().length === 9) return pickFresh(emptyCells());
         if (level === "hard") return bestMove();
         if (level === "medium") {
           const win = findWinningMove(AI);
@@ -258,7 +278,7 @@
           const block = findWinningMove(HUMAN);
           if (block !== undefined) return block;
         }
-        return pickRandom(emptyCells());
+        return pickFresh(emptyCells());
       }
 
       function setupOptions(groupEl, onPick) {
@@ -269,6 +289,7 @@
             b.setAttribute("aria-pressed", String(b === btn));
           });
           onPick(btn.dataset.value);
+          starter = HUMAN;
           reset();
         });
       }
@@ -276,10 +297,11 @@
       function reset() {
         clearTimeout(aiTimer);
         board = Array(9).fill("");
-        currentPlayer = "X";
+        currentPlayer = starter;
         gameOver = false;
         statusEl.textContent = turnText();
         render();
+        scheduleAi();
       }
 
       setupOptions(modesEl, (value) => {
@@ -289,7 +311,11 @@
       setupOptions(levelsEl, (value) => {
         level = value;
       });
-      restartBtn.addEventListener("click", reset);
+      restartBtn.addEventListener("click", () => {
+        // Against the AI, take turns going first.
+        if (mode === "ai") starter = starter === HUMAN ? AI : HUMAN;
+        reset();
+      });
       render();
     </script>
     <script src="../shared.js"></script>

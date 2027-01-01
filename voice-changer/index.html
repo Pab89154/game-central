@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="voice-changer" data-motif="🎤🎵">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Funny Voice Changer — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .voice-main {
         max-width: 560px;
@@ -32,12 +34,12 @@
       .mic-btn {
         width: 140px;
         height: 140px;
-        border-radius: 50%;
+        border-radius:0;
         border: 5px solid var(--neon-pink);
-        background: linear-gradient(145deg, #2a1030, #1a0820);
+        background: var(--fill-pink);
         font-size: 4rem;
         cursor: pointer;
-        box-shadow: 0 8px 28px rgba(255, 45, 170, 0.35);
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
         transition: transform 0.1s ease, box-shadow 0.2s ease;
         line-height: 1;
       }
@@ -53,7 +55,7 @@
       .mic-btn.recording {
         border-color: #ff4444;
         animation: pulse-rec 0.9s ease-in-out infinite;
-        box-shadow: 0 0 30px rgba(255, 68, 68, 0.6);
+        box-shadow: 0 0 0 4px var(--fill-pink);
       }
 
       @keyframes pulse-rec {
@@ -68,7 +70,7 @@
         text-align: center;
       }
 
-      .status.recording { color: #ff6b6b; }
+      .status.recording { color: #b81f50; }
       .status.ready { color: var(--neon-green); }
       .status.hint { color: var(--text-muted); font-weight: 600; }
 
@@ -92,13 +94,13 @@
         align-items: center;
         gap: 0.25rem;
         padding: 1rem 0.5rem;
-        border: 3px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 3px solid var(--line);
+        border-radius:0;
         background: var(--surface-hover);
         color: var(--text);
         cursor: pointer;
         font-family: inherit;
-        font-size: 0.95rem;
+        font-size:1.14rem;
         font-weight: 700;
         transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
       }
@@ -115,8 +117,8 @@
 
       .voice-btn.selected {
         border-color: var(--neon-green);
-        background: rgba(57, 255, 20, 0.12);
-        box-shadow: 0 0 16px rgba(57, 255, 20, 0.25);
+        background: rgba(120,190,40,0.30);
+        box-shadow: 0 0 0 4px var(--fill-green);
       }
 
       .voice-btn:disabled {
@@ -137,7 +139,7 @@
       }
 
       .tip {
-        font-size: 0.85rem;
+        font-size:1.02rem;
         color: var(--text-muted);
         text-align: center;
         margin-top: 0.5rem;

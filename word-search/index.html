@@ -1,36 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="word-search" data-motif="🔍📖">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Word Search — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .theme-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
       .theme-btn {
-        padding: 0.45rem 0.9rem; border: 2px solid var(--ocean); border-radius: 999px;
+        padding: 0.45rem 0.9rem; border: 2px solid var(--line); border-radius:0;
         background: var(--surface); font-weight: 600; cursor: pointer; font-family: inherit;
         color: var(--text);
       }
-      .theme-btn.active { background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); color: var(--text); border-color: transparent; }
+      .theme-btn.active { background: var(--fill-blue); color: var(--text); border-color: transparent; }
       .ws-grid {
         display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px;
-        width: min(100%, 384px); background: var(--panel-dark); border: 2px solid var(--ocean);
-        border-radius: var(--radius); padding: 3px;
+        width: min(100%, 384px); background: var(--panel-dark); border: 2px solid var(--line);
+        border-radius:0; padding: 3px;
       }
       .ws-cell {
         aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
         font-size: clamp(0.65rem, 2.5vw, 0.95rem); font-weight: 700; background: var(--surface);
         user-select: none; cursor: pointer;
       }
-      .ws-cell.selected { background: rgba(255, 45, 170, 0.2); color: var(--neon-pink); }
-      .ws-cell.found { background: rgba(57, 255, 20, 0.2); color: var(--neon-green); }
+      .ws-cell.selected { background: var(--fill-pink); color: var(--neon-pink); }
+      .ws-cell.found { background: var(--fill-green); color: var(--neon-green); }
       .word-list { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; max-width: 100%; }
       .word-list span {
-        padding: 0.35rem 0.7rem; background: var(--surface-hover); border-radius: 999px;
-        font-weight: 600; font-size: 0.9rem; border: 2px solid var(--ocean);
+        padding: 0.35rem 0.7rem; background: var(--surface-hover); border-radius:0;
+        font-weight: 600; font-size:1.08rem; border: 2px solid var(--line);
       }
       .word-list span.found { text-decoration: line-through; opacity: 0.55; border-color: var(--jungle); }
     </style>

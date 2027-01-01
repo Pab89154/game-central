@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="driving-game" data-motif="☁️🌲">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,19 +7,21 @@
     <title>Driving Game — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .main { max-width: 560px; }
       canvas {
-        border: 3px solid #2c2421;
-        border-radius: var(--radius);
+        border: 4px solid var(--line);
+        border-radius:0;
         background: #35c93a;
         display: block;
         width: min(100%, 420px);
         height: auto;
         margin: 0 auto;
         touch-action: none;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
       }
       .hud {
         display: flex;
@@ -38,8 +40,8 @@
       }
       .controls button {
         padding: 0.7rem 0.25rem;
-        border: 2px solid var(--neon-blue);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         background: var(--surface);
         color: var(--text);
         font-family: inherit;
@@ -52,7 +54,7 @@
         -webkit-user-select: none;
       }
       .controls button:active { background: var(--surface-hover); }
-      .hint { font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+      .hint { font-size:1.02rem; color: var(--text-muted); text-align: center; }
     </style>
   </head>
   <body>
@@ -310,7 +312,7 @@
 
       function drawRoad() {
         // Grass.
-        ctx.fillStyle = "#35c93a";
+        ctx.fillStyle = "#7cc850";
         ctx.fillRect(0, 0, W, H);
 
         // Red / white kerbs scrolling past.
@@ -425,8 +427,11 @@
         // Body.
         ctx.fillStyle = "#2456e6";
         ctx.beginPath();
-        ctx.roundRect(-car.w / 2, -car.h / 2, car.w, car.h, 10);
+        ctx.roundRect(-car.w / 2, -car.h / 2, car.w, car.h, 6);
         ctx.fill();
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 4;
+        ctx.stroke();
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(-4, -car.h / 2, 8, car.h);
 
@@ -452,13 +457,13 @@
       }
 
       function drawCenterText(title, sub) {
-        ctx.fillStyle = "rgba(6, 9, 18, 0.62)";
+        ctx.fillStyle = "rgba(0, 0, 0, 0.85)";
         ctx.fillRect(ROAD_LEFT, H / 2 - 78, ROAD_W, 156);
         ctx.fillStyle = "#ffffff";
-        ctx.font = "800 28px system-ui, sans-serif";
+        ctx.font = "800 36px " + Retro.FONT;
         ctx.textAlign = "center";
         ctx.fillText(title, W / 2, H / 2 - 22);
-        ctx.font = "600 16px system-ui, sans-serif";
+        ctx.font = "600 21px " + Retro.FONT;
         ctx.fillStyle = "#d9d9d9";
         var lines = sub.split("\n");
         for (var i = 0; i < lines.length; i++) {
@@ -470,12 +475,13 @@
         drawRoad();
         obstacles.forEach(drawObstacle);
         drawCar();
+        Retro.pixelate(ctx, 3);
 
         floaters.forEach(function (f) {
           ctx.save();
           ctx.globalAlpha = Math.max(0, Math.min(1, f.life));
           ctx.fillStyle = f.color;
-          ctx.font = "800 16px system-ui, sans-serif";
+          ctx.font = "800 21px " + Retro.FONT;
           ctx.textAlign = "center";
           ctx.fillText(f.text, f.x, f.y);
           ctx.restore();
@@ -594,6 +600,7 @@
 
       resetGame();
       draw();
+      Retro.onFont(function () { if (state !== "playing") draw(); });
     </script>
     <script src="../shared.js"></script>
   </body>

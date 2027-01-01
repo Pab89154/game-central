@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="chess" data-motif="♟️👑">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -8,7 +8,9 @@
     <title>Chess vs AI — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .chess-wrap {
         display: flex;
@@ -25,11 +27,11 @@
         width: min(100%, 400px);
         max-width: 100%;
         aspect-ratio: 1;
-        border: 4px solid #2c2421;
-        border-radius: 6px;
+        border: 4px solid #000;
+        border-radius:0;
         overflow: hidden;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-        background: #2c2421;
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
+        background: #000;
         -webkit-user-select: none;
         user-select: none;
         touch-action: manipulation;
@@ -57,8 +59,8 @@
         min-height: 0;
       }
 
-      .sq.light { background: #f0d9b5; }
-      .sq.dark { background: #b58863; }
+      .sq.light { background: #f6e6c4; }
+      .sq.dark { background: #bf8a4e; }
 
       .sq .piece-img {
         width: 90%;
@@ -73,22 +75,22 @@
       }
 
       .sq.selected { box-shadow: inset 0 0 0 3px #6faa55; }
-      .sq.target { background-color: rgba(143, 196, 108, 0.55) !important; }
+      .sq.target { background-color: #bfe364 !important; }
       .sq.target::after {
         content: "";
         width: 28%;
         height: 28%;
-        border-radius: 50%;
+        border-radius:0;
         background: rgba(80, 130, 60, 0.55);
       }
       .sq.capture.target::after {
         width: 78%;
         height: 78%;
-        border-radius: 50%;
+        border-radius:0;
         background: transparent;
         border: 3px solid rgba(180, 60, 50, 0.75);
       }
-      .sq.last-from, .sq.last-to { background-color: rgba(255, 228, 130, 0.55) !important; }
+      .sq.last-from, .sq.last-to { background-color: #ffe98a !important; }
       .sq.check { box-shadow: inset 0 0 0 4px #d64545; }
 
       .meta {
@@ -98,7 +100,7 @@
         justify-content: center;
         font-weight: 600;
         color: var(--text-muted);
-        font-size: 0.9rem;
+        font-size:1.08rem;
       }
 
       .meta span { color: var(--neon-blue); }
@@ -112,7 +114,7 @@
 
       .hint {
         color: var(--text-muted);
-        font-size: 0.85rem;
+        font-size:1.02rem;
         text-align: center;
       }
 
@@ -120,8 +122,8 @@
         width: 100%;
         max-width: 400px;
         background: var(--surface-hover);
-        border: 2px solid var(--neon-purple);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         padding: 0.85rem 1rem;
       }
 
@@ -132,7 +134,7 @@
         margin-bottom: 0.5rem;
         font-weight: 600;
         color: var(--text-muted);
-        font-size: 0.9rem;
+        font-size:1.08rem;
       }
 
       .difficulty-label {
@@ -153,7 +155,7 @@
       .difficulty-scale {
         display: flex;
         justify-content: space-between;
-        font-size: 0.72rem;
+        font-size:0.86rem;
         font-weight: 700;
         color: var(--text-muted);
         gap: 0.25rem;
@@ -163,7 +165,7 @@
         flex: 1;
         text-align: center;
         padding: 0.45rem 0.15rem;
-        border-radius: 8px;
+        border-radius:0;
         cursor: pointer;
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
@@ -171,7 +173,7 @@
 
       .difficulty-scale span.active {
         color: var(--neon-blue);
-        background: rgba(0, 217, 255, 0.12);
+        background: rgba(54,191,204,0.30);
       }
 
       .board.flipped {
@@ -196,12 +198,12 @@
         flex: 1;
         max-width: 160px;
         padding: 0.7rem 0.75rem;
-        border-radius: var(--radius);
-        border: 2px solid var(--ocean);
+        border-radius:0;
+        border: 2px solid var(--line);
         background: var(--surface-hover);
         color: var(--text-muted);
         font-family: inherit;
-        font-size: 0.9rem;
+        font-size:1.08rem;
         font-weight: 700;
         cursor: pointer;
         transition: border-color 0.15s, color 0.15s, background 0.15s;
@@ -212,7 +214,7 @@
       .color-btn.active {
         border-color: var(--neon-green);
         color: var(--text);
-        background: rgba(57, 255, 20, 0.12);
+        background: rgba(120,190,40,0.30);
       }
 
       .color-btn .piece-icon {
@@ -222,7 +224,7 @@
 
       .difficulty-hint {
         margin-top: 0.5rem;
-        font-size: 0.8rem;
+        font-size:0.96rem;
         color: var(--text-muted);
         text-align: center;
       }
@@ -233,7 +235,7 @@
         }
 
         .color-btn {
-          font-size: 0.82rem;
+          font-size:0.98rem;
           padding: 0.65rem 0.4rem;
         }
       }

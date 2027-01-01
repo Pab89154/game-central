@@ -256,7 +256,7 @@ var EmojiMixer = (function () {
     else if (INFO[p.second].kind === "face") mixFaces(g, p.first, p.second);
     else if (INFO[p.first].kind === "face") wear(g, p.first, p.second);
     else mixFoods(g, p.first, p.second);
-    return c.toDataURL("image/png");
+    return Retro.crunch(c, 56);
   }
 
   function name(a, b) {

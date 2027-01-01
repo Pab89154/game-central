@@ -1,23 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="earth-day-quiz" data-motif="🌍🌱">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Earth Day Quiz — Game Central</title>
 <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+<link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../shared.css" />
+<script src="../retro.js"></script>
 <style>
   .q-emoji{font-size:3.2rem;text-align:center;line-height:1}
   .q-text{font-size:1.2rem;font-weight:800;text-align:center}
   .options{display:grid;gap:.55rem;width:min(100%,460px)}
-  .option{padding:.85rem 1rem;border-radius:var(--radius);border:2px solid var(--ocean);background:var(--surface-hover);color:var(--text);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;text-align:left}
-  .option.correct{border-color:var(--neon-green);background:rgba(57,255,20,.15)}
-  .option.wrong{border-color:var(--neon-pink);background:rgba(255,45,170,.12)}
+  .option{padding:.85rem 1rem;border-radius:0;border:2px solid var(--line);background:var(--surface-hover);color:var(--text);font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;text-align:left}
+  .option.correct{border-color:var(--neon-green);background:rgba(120,190,40,0.38)}
+  .option.wrong{border-color:var(--neon-pink);background:rgba(226,70,120,0.30)}
   .option:disabled{cursor:default}
   .score-bar{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;font-weight:600;color:var(--text-muted)}
   .score-bar span{color:var(--neon-blue)}
-  .hint{color:var(--text-muted);font-size:.85rem;text-align:center}
+  .hint{color:var(--text-muted);font-size:1.02rem;text-align:center}
 </style>
 </head>
 <body>

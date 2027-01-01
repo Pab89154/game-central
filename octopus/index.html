@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-scene="octopus" data-motif="🦈🦈">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Octopus — Game Central</title>
+    <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
+    <style>
+      .main { max-width: 560px; padding-bottom: 5rem; }
+      .game-panel { padding: 1rem; }
+      canvas {
+        width: min(100%, 480px, 65vh);
+        aspect-ratio: 1;
+        border: 2px solid var(--line);
+        border-radius:0;
+        background: #11b9bf;
+        display: block;
+        touch-action: manipulation;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem;
+        width: min(100%, 480px);
+      }
+      .controls button {
+        min-height: 60px;
+        border: 2px solid var(--line);
+        border-radius:0;
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      .controls button:active { background: var(--surface-hover); }
+      .controls [data-key="space"] { grid-column: 1 / -1; }
+      .switch { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 700; cursor: pointer; }
+      .switch input { width: 22px; height: 22px; cursor: pointer; }
+      .hint { font-size:1.02rem; color: var(--text-muted); text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <main class="main">
+        <a class="back-link" href="../index.html">← Back to Arcade</a>
+        <header class="header">
+          <div class="game-card-icon">🐙</div>
+          <h1>Octopus</h1>
+        </header>
+        <div class="game-panel">
+          <p class="status" id="status">Loading…</p>
+          <canvas id="c" width="400" height="400" aria-label="Octopus game"></canvas>
+          <div class="controls">
+            <button type="button" data-key="left" aria-label="Left">⬅️</button>
+            <button type="button" data-key="up">⬆️ Up</button>
+            <button type="button" data-key="down">⬇️ Down</button>
+            <button type="button" data-key="right" aria-label="Right">➡️</button>
+            <button type="button" data-key="space">💨 Ink</button>
+          </div>
+          <label class="switch"><input type="checkbox" id="bonus-sharks" checked /> 🦈 Bonus sharks</label>
+          <p class="hint">Grab the sunglasses and stay on the screen! Arrow keys swim · Space squirts ink for a big boost · Ink jars refill your ink. This game works best on computer</p>
+        </div>
+      </main>
+    </div>
+    <script src="gamelab.js?v=2"></script>
+    <script src="game.js?v=3"></script>
+    <script>gameLab.start();</script>
+    <script src="../shared.js"></script>
+  </body>
+</html>

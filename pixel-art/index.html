@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="pixel-art" data-motif="🎨🖍️">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pixel Art Creator — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .toolbar {
         display: flex;
@@ -18,18 +20,18 @@
 
       .tool-btn {
         background: var(--surface-hover);
-        border: 2px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         padding: 0.5rem 0.85rem;
         font-family: inherit;
-        font-size: 0.9rem;
+        font-size:1.08rem;
         font-weight: 600;
         cursor: pointer;
         color: var(--text);
       }
 
       .tool-btn.active {
-        background: linear-gradient(135deg, var(--ocean), var(--jungle));
+        background: var(--fill-blue);
         color: var(--text);
         border-color: transparent;
       }
@@ -45,7 +47,7 @@
       .color-swatch {
         width: 36px;
         height: 36px;
-        border-radius: 8px;
+        border-radius:0;
         border: 3px solid transparent;
         cursor: pointer;
         transition: transform 0.1s ease;
@@ -61,15 +63,15 @@
       }
 
       .canvas-wrap {
-        border: 3px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 3px solid var(--line);
+        border-radius:0;
         overflow: hidden;
-        background: #1a1f2e;
+        background: #ffffff;
         background-image:
-          linear-gradient(45deg, #252b3d 25%, transparent 25%),
-          linear-gradient(-45deg, #252b3d 25%, transparent 25%),
-          linear-gradient(45deg, transparent 75%, #252b3d 75%),
-          linear-gradient(-45deg, transparent 75%, #252b3d 75%);
+          linear-gradient(45deg, #ececec 25%, transparent 25%),
+          linear-gradient(-45deg, #ececec 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #ececec 75%),
+          linear-gradient(-45deg, transparent 75%, #ececec 75%);
         background-size: 16px 16px;
         background-position: 0 0, 0 8px, 8px -8px, -8px 0;
         line-height: 0;
@@ -85,7 +87,7 @@
 
       .hint {
         color: var(--text-muted);
-        font-size: 0.9rem;
+        font-size:1.08rem;
         text-align: center;
       }
 

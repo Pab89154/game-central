@@ -1,18 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="block-breaker" data-motif="🧱🔴">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Block Breaker — Game Central</title>
 <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+<link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../shared.css" />
+<script src="../retro.js"></script>
 <style>
   .main{max-width:560px}
-  canvas{border:2px solid var(--ocean);border-radius:var(--radius);background:#060912;display:block;width:min(100%,480px);height:auto;margin:0 auto;touch-action:none}
+  canvas{border:2px solid var(--line);border-radius:0;background:#060912;display:block;width:min(100%,480px);height:auto;margin:0 auto;touch-action:none}
   .score-bar{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;font-weight:600;color:var(--text-muted)}
   .score-bar span{color:var(--neon-blue)}
-  .hint{color:var(--text-muted);font-size:.85rem;text-align:center}
+  .hint{color:var(--text-muted);font-size:1.02rem;text-align:center}
 </style>
 </head>
 <body>
@@ -56,11 +58,12 @@ function update(dt){
  if(ball.y-ball.r>H){lives--;updateHud();if(lives<=0){gameOver();return;}document.getElementById("status").textContent="Ball lost! "+lives+" left";resetBall();}
 }
 function draw(){
- ctx.fillStyle="#060912";ctx.fillRect(0,0,W,H);
- bricks.forEach(function(b){if(!b.alive)return;ctx.fillStyle=b.color;ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,5);ctx.fill();});
- ctx.fillStyle="#00D9FF";ctx.beginPath();ctx.roundRect(paddle.x-paddle.w/2,paddle.y,paddle.w,paddle.h,6);ctx.fill();
- ctx.fillStyle="#ffffff";ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();
- if(state!=="playing"){ctx.fillStyle="rgba(255,255,255,.9)";ctx.font="800 22px system-ui,sans-serif";ctx.textAlign="center";ctx.fillText(state==="over"?"GAME OVER":"BLOCK BREAKER",W/2,H/2-8);ctx.font="600 15px system-ui,sans-serif";ctx.fillStyle="#d9d9d9";ctx.fillText(state==="over"?("Score: "+score):"Press Space or tap Start",W/2,H/2+20);}
+ ctx.fillStyle="#2a2140";ctx.fillRect(0,0,W,H);
+ bricks.forEach(function(b){if(!b.alive)return;ctx.fillStyle="#000";ctx.fillRect(b.x,b.y,b.w,b.h);ctx.fillStyle=b.color;ctx.fillRect(b.x+3,b.y+3,b.w-6,b.h-6);ctx.fillStyle="rgba(255,255,255,.45)";ctx.fillRect(b.x+3,b.y+3,b.w-6,3);});
+ ctx.fillStyle="#000";ctx.fillRect(paddle.x-paddle.w/2,paddle.y,paddle.w,paddle.h);ctx.fillStyle="#ffe14d";ctx.fillRect(paddle.x-paddle.w/2+3,paddle.y+3,paddle.w-6,paddle.h-6);
+ ctx.fillStyle="#000";ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r+2,0,Math.PI*2);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r-1,0,Math.PI*2);ctx.fill();
+ Retro.pixelate(ctx,3);
+ if(state!=="playing"){ctx.fillStyle="#000";ctx.fillRect(W/2-150,H/2-40,300,80);ctx.fillStyle="#fff";ctx.font="800 29px " + Retro.FONT;ctx.textAlign="center";ctx.fillText(state==="over"?"GAME OVER":"BLOCK BREAKER",W/2,H/2-8);ctx.font="600 20px " + Retro.FONT;ctx.fillStyle="#d9d9d9";ctx.fillText(state==="over"?("Score: "+score):"Press Space or tap Start",W/2,H/2+20);}
 }
 function loop(now){if(state!=="playing")return;if(!lastTime)lastTime=now;var dt=Math.min(.033,(now-lastTime)/1000);lastTime=now;update(dt);draw();if(state==="playing")requestAnimationFrame(loop);}
 function movePaddleTo(clientX){var rect=canvas.getBoundingClientRect();paddle.x=(clientX-rect.left)*(W/rect.width);paddle.x=Math.max(paddle.w/2,Math.min(W-paddle.w/2,paddle.x));}
@@ -71,6 +74,7 @@ document.addEventListener("keydown",function(e){if(e.code==="Space"){e.preventDe
 document.addEventListener("keyup",function(e){if(e.code==="ArrowLeft")keys.left=false;if(e.code==="ArrowRight")keys.right=false;});
 if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h);return this;};}
 resetGame();draw();
+Retro.onFont(function(){if(state!=="playing")draw();});
 </script>
 <script src="../shared.js"></script>
 </body>

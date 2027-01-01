@@ -1,27 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="emoji-kitchen" data-motif="😋🍕">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Emoji Kitchen — Game Central</title>
 <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+<link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../shared.css" />
+<script src="../retro.js"></script>
 <style>
   .slots{display:flex;gap:.6rem;align-items:center;justify-content:center}
-  .slot{width:84px;height:84px;border-radius:18px;border:3px dashed var(--ocean);background:var(--surface-hover);display:flex;align-items:center;justify-content:center;font-size:2.6rem}
+  .slot{width:84px;height:84px;border-radius:0;border:3px dashed var(--line);background:var(--surface-hover);display:flex;align-items:center;justify-content:center;font-size:2.6rem}
   .plus{font-size:1.8rem;font-weight:900;color:var(--text-muted)}
   .result{display:flex;align-items:center;justify-content:center;min-height:170px}
+  .result img,.creations img{image-rendering:pixelated}
   .result img{width:170px;height:170px;animation:pop .35s ease-out}
   @keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
   .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem;width:min(100%,440px)}
-  .palette button{font-size:1.7rem;padding:.5rem 0;border-radius:12px;border:2px solid transparent;background:var(--surface-hover);cursor:pointer}
-  .palette button.picked{border-color:var(--neon-green);background:rgba(57,255,20,.12)}
+  .palette button{font-size:1.7rem;padding:.5rem 0;border-radius:0;border:2px solid transparent;background:var(--surface-hover);cursor:pointer}
+  .palette button.picked{border-color:var(--neon-green);background:rgba(120,190,40,0.30)}
   .score-bar{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;font-weight:600;color:var(--text-muted)}
   .score-bar span{color:var(--neon-blue)}
   .creations img{width:52px;height:52px}
   .creations{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center;font-size:1.5rem;max-width:460px}
-  .hint{color:var(--text-muted);font-size:.85rem;text-align:center}
+  .hint{color:var(--text-muted);font-size:1.02rem;text-align:center}
 </style>
 </head>
 <body>

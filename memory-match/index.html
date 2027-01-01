@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="memory-match" data-motif="🃏❔">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Memory Match — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .board {
         display: grid;
@@ -45,16 +47,16 @@
         position: absolute;
         inset: 0;
         backface-visibility: hidden;
-        border-radius: var(--radius);
+        border-radius:0;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 2rem;
-        border: 3px solid var(--ocean);
+        border: 3px solid var(--line);
       }
 
       .card-back {
-        background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+        background: var(--fill-purple);
         color: var(--text);
         font-size: 1.5rem;
       }
@@ -66,7 +68,7 @@
 
       .card.matched .card-front {
         border-color: var(--neon-green);
-        background: rgba(57, 255, 20, 0.12);
+        background: rgba(120,190,40,0.30);
       }
 
       .card:not(.matched):not(:disabled):hover .card-back {
@@ -121,6 +123,28 @@
         return copy;
       }
 
+      const COLUMNS = 4; // same as grid-template-columns
+
+      // True when two matching cards touch: side by side, stacked or diagonal.
+      function hasTouchingPair(deck) {
+        return deck.some((emoji, i) => {
+          const j = deck.indexOf(emoji, i + 1);
+          if (j === -1) return false;
+          const rows = Math.floor(j / COLUMNS) - Math.floor(i / COLUMNS);
+          const cols = Math.abs((j % COLUMNS) - (i % COLUMNS));
+          return rows <= 1 && cols <= 1;
+        });
+      }
+
+      // Reshuffle until no pair touches, so matches are never next to each other.
+      function dealCards() {
+        let deck;
+        do {
+          deck = shuffle([...EMOJIS, ...EMOJIS]);
+        } while (hasTouchingPair(deck));
+        return deck;
+      }
+
       function startTimer() {
         if (timerId) return;
         timerId = setInterval(() => {
@@ -137,7 +161,7 @@
       }
 
       function createBoard() {
-        cards = shuffle([...EMOJIS, ...EMOJIS]);
+        cards = dealCards();
         matchedCount = 0;
         moves = 0;
         flipped = [];

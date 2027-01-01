@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="sudoku" data-motif="✏️➕">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sudoku — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .sudoku-grid {
         display: grid;
@@ -14,8 +16,8 @@
         gap: 2px;
         width: min(100%, 360px);
         background: var(--panel-dark);
-        border: 2px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         padding: 3px;
       }
       .cell {
@@ -32,11 +34,11 @@
         color: var(--ocean);
       }
       .cell.given { background: var(--surface-hover); color: var(--text-muted); cursor: default; }
-      .cell.selected { background: rgba(0, 217, 255, 0.15); box-shadow: inset 0 0 0 2px var(--neon-blue); }
-      .cell.wrong { color: var(--neon-pink); background: rgba(255, 45, 170, 0.15); }
-      .cell:nth-child(3n) { border-right: 2px solid var(--neon-purple); }
+      .cell.selected { background: var(--fill-blue); box-shadow: inset 0 0 0 2px var(--neon-blue); }
+      .cell.wrong { color: var(--neon-pink); background: var(--fill-pink); }
+      .cell:nth-child(3n) { border-right: 2px solid var(--line); }
       .cell:nth-child(n+19):nth-child(-n+27),
-      .cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--neon-purple); }
+      .cell:nth-child(n+46):nth-child(-n+54) { border-bottom: 2px solid var(--line); }
       .numpad {
         display: grid;
         grid-template-columns: repeat(5, 1fr);
@@ -45,8 +47,8 @@
       }
       .numpad button {
         padding: 0.6rem;
-        border: 2px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         background: var(--surface);
         font-size: 1.1rem;
         font-weight: 700;

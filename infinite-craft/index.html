@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="infinite-craft" data-motif="🔥💧">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,7 +7,9 @@
     <title>Infinite Craft — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .craft-panel {
         width: min(100%, 920px);
@@ -38,8 +40,8 @@
 
       .sidebar {
         background: var(--surface-hover);
-        border: 2px solid var(--neon-purple);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         padding: 0.7rem;
         display: flex;
         flex-direction: column;
@@ -49,12 +51,12 @@
 
       .search {
         width: 100%;
-        border-radius: 999px;
-        border: 2px solid var(--ocean);
-        background: var(--panel-dark);
+        border-radius:0;
+        border: 2px solid var(--line);
+        background: var(--surface);
         color: var(--text);
         font: inherit;
-        font-size: 0.95rem;
+        font-size:1.14rem;
         padding: 0.45rem 0.8rem;
       }
 
@@ -77,13 +79,13 @@
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
-        border-radius: 999px;
-        border: 2px solid var(--ocean);
-        background: #12182b;
+        border-radius:0;
+        border: 2px solid var(--line);
+        background: var(--surface);
         color: var(--text);
         font-weight: 700;
         font-family: inherit;
-        font-size: 0.95rem;
+        font-size:1.14rem;
         padding: 0.4rem 0.75rem;
         cursor: grab;
         user-select: none;
@@ -106,12 +108,9 @@
       .canvas {
         position: relative;
         min-height: 460px;
-        border-radius: var(--radius);
-        border: 2px dashed rgba(0, 217, 255, 0.45);
-        background:
-          radial-gradient(circle at 20% 20%, rgba(0, 217, 255, 0.08), transparent 40%),
-          radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.12), transparent 42%),
-          #0d1220;
+        border-radius:0;
+        border: 4px solid var(--line);
+        background: linear-gradient(var(--sky) 82%, var(--ground) 82%);
         overflow: hidden;
         touch-action: none;
       }
@@ -132,7 +131,7 @@
         position: absolute;
         z-index: 2;
         white-space: nowrap;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
       }
 
       .chip.dragging {
@@ -142,7 +141,7 @@
 
       .chip.drop-target {
         border-color: var(--neon-green);
-        box-shadow: 0 0 0 3px rgba(57, 255, 20, 0.45);
+        box-shadow: 0 0 0 4px var(--fill-green);
       }
 
       .chip.fresh {
@@ -159,10 +158,10 @@
         left: 50%;
         bottom: 1.25rem;
         transform: translateX(-50%) translateY(120%);
-        background: #151b2e;
+        background: var(--surface);
         border: 2px solid var(--neon-green);
         color: var(--text);
-        border-radius: 999px;
+        border-radius:0;
         padding: 0.55rem 1rem;
         font-weight: 800;
         z-index: 80;

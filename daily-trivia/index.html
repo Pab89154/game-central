@@ -1,29 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="daily-trivia" data-motif="❓💡">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Daily Trivia — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .main { max-width: 480px; }
       .date-label { text-align: center; color: var(--neon-blue); font-weight: 600; }
       .question-box {
-        background: var(--surface-hover); border: 2px solid var(--neon-purple);
-        border-radius: var(--radius); padding: 1.25rem; text-align: center;
+        background: var(--surface-hover); border: 2px solid var(--line);
+        border-radius:0; padding: 1.25rem; text-align: center;
         font-size: 1.1rem; font-weight: 600; line-height: 1.45;
       }
       .answers { display: flex; flex-direction: column; gap: 0.6rem; width: 100%; }
       .answer-btn {
-        background: var(--surface-hover); border: 2px solid var(--ocean);
-        border-radius: var(--radius); padding: 0.85rem 1rem; font-family: inherit;
+        background: var(--surface-hover); border: 2px solid var(--line);
+        border-radius:0; padding: 0.85rem 1rem; font-family: inherit;
         font-size: 1rem; font-weight: 600; color: var(--text); cursor: pointer; text-align: left;
       }
       .answer-btn:hover:not(:disabled) { border-color: var(--neon-blue); }
-      .answer-btn.correct { border-color: var(--neon-green); background: rgba(57,255,20,0.12); }
-      .answer-btn.wrong { border-color: var(--neon-pink); background: rgba(255,45,170,0.12); }
+      .answer-btn.correct { border-color: var(--neon-green); background: rgba(120,190,40,0.30); }
+      .answer-btn.wrong { border-color: var(--neon-pink); background: rgba(226,70,120,0.30); }
       .answer-btn:disabled { cursor: default; }
       .streak { text-align: center; color: var(--text-muted); font-weight: 600; }
     </style>

@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="would-you-rather" data-motif="❓❗">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Would You Rather — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .question-label {
         font-size: 1.15rem;
@@ -16,7 +18,7 @@
       }
 
       .progress {
-        font-size: 0.9rem;
+        font-size:1.08rem;
         font-weight: 600;
         color: var(--text-muted);
       }
@@ -36,8 +38,8 @@
 
       .option-btn {
         background: var(--surface-hover);
-        border: 3px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 3px solid var(--line);
+        border-radius:0;
         padding: 1.25rem 1rem;
         min-height: 140px;
         font-family: inherit;
@@ -53,12 +55,12 @@
         text-align: center;
         line-height: 1.35;
         transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-        box-shadow: 0 4px 12px rgba(0, 217, 255, 0.15);
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
       }
 
       .option-btn:hover:not(:disabled) {
         transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 8px 20px rgba(0, 217, 255, 0.3);
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
       }
 
       .option-btn:active:not(:disabled) {
@@ -79,8 +81,8 @@
       }
 
       .option-btn.option-a:hover:not(:disabled) {
-        background: rgba(255, 45, 170, 0.12);
-        box-shadow: 0 8px 20px rgba(255, 45, 170, 0.25);
+        background: rgba(226,70,120,0.30);
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
       }
 
       .option-btn.option-b {
@@ -88,8 +90,8 @@
       }
 
       .option-btn.option-b:hover:not(:disabled) {
-        background: rgba(57, 255, 20, 0.1);
-        box-shadow: 0 8px 20px rgba(57, 255, 20, 0.2);
+        background: rgba(120,190,40,0.25);
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
       }
 
       .option-btn.chosen {
@@ -99,12 +101,12 @@
 
       .option-btn.option-a.chosen {
         border-color: var(--neon-pink);
-        background: rgba(255, 45, 170, 0.18);
+        background: rgba(226,70,120,0.45);
       }
 
       .option-btn.option-b.chosen {
         border-color: var(--neon-green);
-        background: rgba(57, 255, 20, 0.12);
+        background: rgba(120,190,40,0.30);
       }
 
       .option-btn.not-chosen {
@@ -147,9 +149,9 @@
         width: 100%;
         max-width: 360px;
         height: 2rem;
-        border-radius: 999px;
+        border-radius:0;
         overflow: hidden;
-        border: 2px solid var(--ocean);
+        border: 2px solid var(--line);
         background: var(--surface-hover);
       }
 
@@ -158,19 +160,19 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 0.85rem;
+        font-size:1.02rem;
         font-weight: 700;
-        color: white;
+        color: var(--text);
         transition: width 0.5s ease;
         min-width: 2.5rem;
       }
 
       .tally-a {
-        background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+        background: var(--fill-pink);
       }
 
       .tally-b {
-        background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+        background: var(--fill-green);
       }
 
       .tally-labels {
@@ -178,7 +180,7 @@
         justify-content: space-between;
         width: 100%;
         max-width: 360px;
-        font-size: 0.85rem;
+        font-size:1.02rem;
         font-weight: 600;
         color: var(--text-muted);
       }
@@ -189,6 +191,169 @@
 
       .next-wrap.visible {
         display: block;
+      }
+
+      .view {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: inherit;
+        width: 100%;
+      }
+
+      .view[hidden] {
+        display: none;
+      }
+
+      /* Each round has its own color, so a new round looks new. */
+      .game-panel {
+        --round-color: var(--fill-blue);
+      }
+
+      .round-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.85rem;
+      }
+
+      .round-badge {
+        background: var(--round-color);
+        color: var(--text);
+        border: 3px solid var(--line);
+        font-size: 1rem;
+        font-weight: 800;
+        padding: 0.2rem 0.9rem;
+        border-radius:0;
+      }
+
+      .round-dots {
+        display: flex;
+        gap: 0.4rem;
+      }
+
+      .round-dots span {
+        width: 0.8rem;
+        height: 0.8rem;
+        border-radius:0;
+        border: 3px solid var(--line);
+      }
+
+      .round-dots span.done {
+        background: var(--round-color);
+      }
+
+      .round-dots span.now {
+        background: var(--text);
+        transform: scale(1.25);
+      }
+
+      .round-intro {
+        justify-content: center;
+        min-height: 320px;
+        border: 4px solid var(--line);
+        border-radius:0;
+        background: var(--round-color);
+        color: var(--text);
+        font-family: inherit;
+        text-align: center;
+        line-height: 1.1;
+        cursor: pointer;
+        animation: roundPop 0.45s ease;
+      }
+
+      .round-intro .round-word {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .round-intro .round-number {
+        font-size: 7rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .round-intro .round-note {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      @keyframes roundPop {
+        0% {
+          opacity: 0;
+          transform: scale(0.6);
+        }
+        70% {
+          transform: scale(1.05);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .end-title {
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--text);
+        text-align: center;
+        outline: none;
+      }
+
+      .end-note {
+        text-align: center;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .picks {
+        list-style: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        width: 100%;
+      }
+
+      .picks li {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        background: var(--round-color);
+        border: 3px solid var(--line);
+        border-radius:0;
+        padding: 0.6rem 0.8rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .picks .emoji {
+        font-size: 1.7rem;
+        line-height: 1;
+      }
+
+      .end-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+
+      @media (max-width: 540px) {
+        .picks {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .round-intro,
+        .reaction-panel {
+          animation: none;
+        }
       }
 
       .vs-badge {
@@ -209,15 +374,15 @@
           transform: translate(-50%, -50%);
           width: 2.75rem;
           height: 2.75rem;
-          border-radius: 50%;
-          background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+          border-radius:0;
+          background: var(--fill-blue);
           color: var(--text);
           font-weight: 800;
-          font-size: 0.85rem;
+          font-size:1.02rem;
           align-items: center;
           justify-content: center;
           z-index: 1;
-          box-shadow: 0 4px 12px rgba(138, 43, 226, 0.45);
+          box-shadow: 4px 4px 0 rgba(0,0,0,.25);
           pointer-events: none;
         }
       }
@@ -235,37 +400,59 @@
         </header>
 
         <div class="game-panel">
-          <p class="progress" id="progress">Question 1 of 10</p>
-          <p class="question-label" id="question">Would you rather…</p>
+          <button class="view round-intro" id="round-intro" type="button">
+            <span class="round-word">Round</span>
+            <span class="round-number" id="round-number">1</span>
+            <span class="round-note" id="round-note"></span>
+          </button>
 
-          <div class="options-wrap">
-            <span class="vs-badge" aria-hidden="true">OR</span>
-            <div class="options" id="options">
-              <button class="option-btn option-a" id="option-a" type="button">
-                <span class="emoji" id="emoji-a" aria-hidden="true"></span>
-                <span id="text-a"></span>
-              </button>
-              <button class="option-btn option-b" id="option-b" type="button">
-                <span class="emoji" id="emoji-b" aria-hidden="true"></span>
-                <span id="text-b"></span>
-              </button>
+          <div class="view" id="question-view" hidden>
+            <div class="round-bar">
+              <span class="round-badge" id="round-badge">Round 1</span>
+              <span class="round-dots" id="round-dots" aria-hidden="true"></span>
+              <p class="progress" id="progress">Question 1 of 10</p>
+            </div>
+            <p class="question-label" id="question">Would you rather…</p>
+
+            <div class="options-wrap">
+              <span class="vs-badge" aria-hidden="true">OR</span>
+              <div class="options" id="options">
+                <button class="option-btn option-a" id="option-a" type="button">
+                  <span class="emoji" id="emoji-a" aria-hidden="true"></span>
+                  <span id="text-a"></span>
+                </button>
+                <button class="option-btn option-b" id="option-b" type="button">
+                  <span class="emoji" id="emoji-b" aria-hidden="true"></span>
+                  <span id="text-b"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="reaction-panel" id="reaction">
+              <p class="reaction-text" id="reaction-text"></p>
+              <div class="tally-bar" role="img" aria-label="Fun random poll results">
+                <div class="tally-a" id="tally-a">50%</div>
+                <div class="tally-b" id="tally-b">50%</div>
+              </div>
+              <div class="tally-labels">
+                <span id="label-a"></span>
+                <span id="label-b"></span>
+              </div>
+            </div>
+
+            <div class="next-wrap" id="next-wrap">
+              <button class="btn" id="next-btn" type="button">Next question</button>
             </div>
           </div>
 
-          <div class="reaction-panel" id="reaction">
-            <p class="reaction-text" id="reaction-text"></p>
-            <div class="tally-bar" role="img" aria-label="Fun random poll results">
-              <div class="tally-a" id="tally-a">50%</div>
-              <div class="tally-b" id="tally-b">50%</div>
+          <div class="view" id="end-view" hidden>
+            <h2 class="end-title" id="end-title" tabindex="-1"></h2>
+            <p class="end-note" id="end-note"></p>
+            <ul class="picks" id="picks"></ul>
+            <div class="end-actions">
+              <button class="btn" id="round-btn" type="button">Start round 2</button>
+              <a class="btn btn-secondary" href="../index.html">Pick another game</a>
             </div>
-            <div class="tally-labels">
-              <span id="label-a"></span>
-              <span id="label-b"></span>
-            </div>
-          </div>
-
-          <div class="next-wrap" id="next-wrap">
-            <button class="btn" id="next-btn" type="button">Next question</button>
           </div>
         </div>
       </main>
@@ -313,6 +500,166 @@
         { a: "🎯", textA: "Always win at darts", b: "🎳", textB: "Always get strikes in bowling" },
         { a: "🌻", textA: "Grow a garden that never needs watering", b: "🍓", textB: "Grow strawberries the size of apples" },
         { a: "🎭", textA: "Wear a cool costume every day", b: "👑", textB: "Wear a crown every day" },
+        { a: "🫥", textA: "Turn invisible", b: "🧠", textB: "Read minds" },
+        { a: "⏪", textA: "Travel back in time", b: "⏩", textB: "Travel to the future" },
+        { a: "🐜", textA: "Shrink to the size of an ant", b: "🦒", textB: "Grow as tall as a giraffe" },
+        { a: "🌀", textA: "Teleport anywhere", b: "⏸️", textB: "Pause time for one minute a day" },
+        { a: "🔥", textA: "Never feel too hot", b: "🧊", textB: "Never feel too cold" },
+        { a: "🕷️", textA: "Climb walls like a spider", b: "🦘", textB: "Jump as high as a house" },
+        { a: "👀", textA: "See in the dark", b: "👂", textB: "Hear a whisper a mile away" },
+        { a: "🧲", textA: "Move things with your mind", b: "🪄", textB: "Change the color of anything you touch" },
+        { a: "🌩️", textA: "Control the weather", b: "🌊", textB: "Control the ocean waves" },
+        { a: "👯", textA: "Make a copy of yourself", b: "🎭", textB: "Change what you look like whenever you want" },
+        { a: "🐘", textA: "Ride an elephant to school", b: "🐫", textB: "Ride a camel to school" },
+        { a: "🐼", textA: "Cuddle a baby panda", b: "🐨", textB: "Cuddle a baby koala" },
+        { a: "🐢", textA: "Have a turtle as old as your great-grandparents", b: "🐹", textB: "Have a hamster that can do backflips" },
+        { a: "🦁", textA: "Roar like a lion", b: "🐺", textB: "Howl like a wolf" },
+        { a: "🦅", textA: "See the world like an eagle", b: "🦇", textB: "Find your way in the dark like a bat" },
+        { a: "🐙", textA: "Have eight arms like an octopus", b: "🦎", textB: "Grow back a tail like a lizard" },
+        { a: "🐝", textA: "Spend a day as a bee", b: "🐞", textB: "Spend a day as a ladybug" },
+        { a: "🦜", textA: "Have a parrot that repeats everything you say", b: "🐒", textB: "Have a monkey that copies everything you do" },
+        { a: "🐳", textA: "Swim next to a whale", b: "🦭", textB: "Slide on the ice with a seal" },
+        { a: "🦔", textA: "Have a hedgehog in your pocket", b: "🦉", textB: "Have an owl on your shoulder" },
+        { a: "🐴", textA: "Have a horse in your backyard", b: "🐄", textB: "Have a cow that gives chocolate milk" },
+        { a: "🐸", textA: "Hop everywhere like a frog", b: "🦀", textB: "Walk sideways everywhere like a crab" },
+        { a: "🦥", textA: "Be as chilled out as a sloth", b: "🐿️", textB: "Be as busy as a squirrel" },
+        { a: "🐾", textA: "Have a dog the size of a horse", b: "🐈", textB: "Have a cat the size of a mouse" },
+        { a: "🦚", textA: "Have feathers like a peacock", b: "🦓", textB: "Have stripes like a zebra" },
+        { a: "🍟", textA: "Eat only fries for a day", b: "🥕", textB: "Eat only carrots for a day" },
+        { a: "🧀", textA: "Put cheese on everything", b: "🍯", textB: "Put honey on everything" },
+        { a: "🥤", textA: "Have a tap that pours lemonade", b: "☕", textB: "Have a tap that pours hot chocolate" },
+        { a: "🌶️", textA: "Eat something super spicy", b: "🍋", textB: "Eat something super sour" },
+        { a: "🍬", textA: "Have candy that never runs out of flavor", b: "🍿", textB: "Have a popcorn bucket that never runs out" },
+        { a: "🍣", textA: "Learn to make sushi", b: "🍝", textB: "Learn to make fresh pasta" },
+        { a: "🥗", textA: "Eat dessert before dinner", b: "🍳", textB: "Eat breakfast for dinner" },
+        { a: "🍌", textA: "Eat a banana with ketchup", b: "🍎", textB: "Eat an apple with mustard" },
+        { a: "🍰", textA: "Eat cake with no frosting", b: "🧁", textB: "Eat frosting with no cake" },
+        { a: "🥪", textA: "Invent a new sandwich", b: "🍨", textB: "Invent a new ice cream flavor" },
+        { a: "🥒", textA: "Eat a pickle popsicle", b: "🥦", textB: "Eat a broccoli cupcake" },
+        { a: "🍇", textA: "Have grapes as big as basketballs", b: "🍒", textB: "Have basketballs that taste like cherries" },
+        { a: "🥨", textA: "Give up salty snacks for a month", b: "🍭", textB: "Give up sweet snacks for a month" },
+        { a: "🥄", textA: "Eat soup with a fork", b: "🥢", textB: "Eat cereal with chopsticks" },
+        { a: "🍽️", textA: "Have a robot chef", b: "🧽", textB: "Have a robot that washes all the dishes" },
+        { a: "🌋", textA: "Look inside a volcano from a safe spot", b: "🌪️", textB: "Watch a tornado from far, far away" },
+        { a: "🏜️", textA: "Explore a desert", b: "🌳", textB: "Explore a rainforest" },
+        { a: "🗼", textA: "Climb to the top of the Eiffel Tower", b: "🗽", textB: "Climb to the top of the Statue of Liberty" },
+        { a: "🏕️", textA: "Sleep in a tent", b: "🏨", textB: "Sleep in a fancy hotel" },
+        { a: "🚀", textA: "Visit Mars", b: "🪐", textB: "Fly around the rings of Saturn" },
+        { a: "🚁", textA: "Ride in a helicopter", b: "🎈", textB: "Ride in a hot air balloon" },
+        { a: "🚢", textA: "Travel the world by ship", b: "🚆", textB: "Travel the world by train" },
+        { a: "🏝️", textA: "Live on a tiny island", b: "🏙️", textB: "Live in a giant city" },
+        { a: "🐧", textA: "Visit Antarctica", b: "🦁", textB: "Go on a safari" },
+        { a: "🌌", textA: "See the northern lights", b: "🌠", textB: "See a sky full of shooting stars" },
+        { a: "🧊", textA: "Sleep in an ice hotel", b: "🐠", textB: "Sleep in an underwater hotel" },
+        { a: "🗿", textA: "Discover a lost city", b: "🏴‍☠️", textB: "Discover a sunken pirate ship" },
+        { a: "🚐", textA: "Live in a camper van", b: "⛵", textB: "Live on a sailboat" },
+        { a: "🌉", textA: "Walk across the longest bridge", b: "🧗", textB: "Climb the tallest mountain" },
+        { a: "🎏", textA: "Visit every country once", b: "🏡", textB: "Visit your favorite place 100 times" },
+        { a: "🏫", textA: "Have school in a treehouse", b: "🚌", textB: "Have school on a moving bus" },
+        { a: "📐", textA: "Have no math homework ever", b: "✏️", textB: "Have no writing homework ever" },
+        { a: "🎨", textA: "Have art class all day", b: "🏀", textB: "Have gym class all day" },
+        { a: "🛏️", textA: "Start school two hours later", b: "🏃", textB: "Finish school two hours earlier" },
+        { a: "👩‍🏫", textA: "Be the teacher for a day", b: "👨‍🍳", textB: "Run the school cafeteria for a day" },
+        { a: "🔔", textA: "Have an extra hour of recess", b: "📅", textB: "Have a three-day weekend every week" },
+        { a: "🧑‍🚀", textA: "Take a field trip to space", b: "🦕", textB: "Take a field trip to the age of dinosaurs" },
+        { a: "🧪", textA: "Do a science experiment every day", b: "🎭", textB: "Put on a play every week" },
+        { a: "🥇", textA: "Win the spelling bee", b: "🏆", textB: "Win the science fair" },
+        { a: "🗣️", textA: "Speak every language", b: "💻", textB: "Know how to code anything" },
+        { a: "📝", textA: "Take a test in crayon", b: "🎵", textB: "Take a test by singing the answers" },
+        { a: "🎒", textA: "Have a backpack that flies behind you", b: "🖍️", textB: "Have a pencil that never needs sharpening" },
+        { a: "🧦", textA: "Always wear mismatched socks", b: "🙃", textB: "Always wear your shirt backwards" },
+        { a: "💇", textA: "Have rainbow hair", b: "✨", textB: "Have glow-in-the-dark hair" },
+        { a: "🩰", textA: "Wear dance shoes everywhere", b: "🥾", textB: "Wear snow boots everywhere" },
+        { a: "🎩", textA: "Wear a giant top hat every day", b: "🧣", textB: "Wear a super long scarf every day" },
+        { a: "🤡", textA: "Wear a clown nose for a week", b: "🥸", textB: "Wear a silly mustache for a week" },
+        { a: "👖", textA: "Have pants with 100 pockets", b: "🧥", textB: "Have a jacket that can change color" },
+        { a: "🕶️", textA: "Have glasses that see through walls", b: "⌚", textB: "Have a watch that can stop the rain" },
+        { a: "👗", textA: "Wear pajamas everywhere", b: "🤵", textB: "Wear fancy clothes everywhere" },
+        { a: "🦸", textA: "Wear a cape every day", b: "🤿", textB: "Wear swim goggles every day" },
+        { a: "👽", textA: "Wear alien antennae to a party", b: "🐰", textB: "Wear bunny ears to a party" },
+        { a: "🗣️", textA: "Only whisper for a day", b: "📢", textB: "Only shout for a day" },
+        { a: "🎶", textA: "Sing everything you say", b: "🎤", textB: "Rhyme everything you say" },
+        { a: "🕺", textA: "Dance every time you hear music", b: "👏", textB: "Clap every time someone says your name" },
+        { a: "🤣", textA: "Laugh at everything for a day", b: "😐", textB: "Keep a straight face for a whole day" },
+        { a: "🚶", textA: "Walk backwards for a day", b: "🦵", textB: "Hop on one foot for an hour" },
+        { a: "🤧", textA: "Sneeze glitter", b: "🫧", textB: "Burp bubbles" },
+        { a: "🐔", textA: "Cluck like a chicken when you laugh", b: "🐷", textB: "Oink like a pig when you sneeze" },
+        { a: "👃", textA: "Have a nose that honks", b: "👣", textB: "Have feet that squeak" },
+        { a: "🖐️", textA: "Have fingers as long as spaghetti", b: "🦶", textB: "Have feet as big as skis" },
+        { a: "🤸", textA: "Do a cartwheel into every room", b: "🎺", textB: "Have trumpets play when you enter a room" },
+        { a: "🍝", textA: "Have spaghetti for hair", b: "🍁", textB: "Have leaves for hair" },
+        { a: "🥁", textA: "Hear a drum roll before you talk", b: "🎊", textB: "Have confetti fall when you finish talking" },
+        { a: "👅", textA: "Have a purple tongue forever", b: "💚", textB: "Have green hands for a year" },
+        { a: "🐌", textA: "Race a snail and lose", b: "🐇", textB: "Race a rabbit and tie" },
+        { a: "🧱", textA: "Build a house out of toy bricks", b: "🛋️", textB: "Build a giant pillow fort" },
+        { a: "🪁", textA: "Fly the biggest kite in the world", b: "🛷", textB: "Ride the fastest sled in the world" },
+        { a: "🎲", textA: "Play board games all day", b: "🃏", textB: "Play card games all day" },
+        { a: "🙈", textA: "Be the best at hide-and-seek", b: "🏷️", textB: "Be the best at tag" },
+        { a: "🕹️", textA: "Live inside a video game", b: "📺", textB: "Live inside a cartoon" },
+        { a: "🎳", textA: "Have a bowling alley at home", b: "🎬", textB: "Have a movie theater at home" },
+        { a: "🪀", textA: "Be a yo-yo champion", b: "🤹", textB: "Be a juggling champion" },
+        { a: "🏓", textA: "Win a gold medal in table tennis", b: "🏹", textB: "Win a gold medal in archery" },
+        { a: "🛼", textA: "Go everywhere on roller skates", b: "🛴", textB: "Go everywhere on a scooter" },
+        { a: "🎮", textA: "Design your own video game", b: "🎢", textB: "Design your own theme park" },
+        { a: "🧩", textA: "Finish a 10,000-piece puzzle", b: "🏗️", textB: "Build a tower taller than you" },
+        { a: "🪂", textA: "Go skydiving", b: "🏄", textB: "Go surfing on a huge wave" },
+        { a: "⛸️", textA: "Skate like an Olympic star", b: "🤸‍♀️", textB: "Do gymnastics like an Olympic star" },
+        { a: "🏎️", textA: "Drive a race car", b: "🛻", textB: "Drive a monster truck" },
+        { a: "🎾", textA: "Play tennis with a friendly robot", b: "♟️", textB: "Play chess with a friendly ghost" },
+        { a: "👨‍🚒", textA: "Be a firefighter", b: "👩‍⚕️", textB: "Be a doctor" },
+        { a: "🧑‍🎨", textA: "Be a famous artist", b: "🧑‍🔬", textB: "Be a famous scientist" },
+        { a: "🕵️", textA: "Be a detective", b: "🧭", textB: "Be an explorer" },
+        { a: "🧑‍✈️", textA: "Be a pilot", b: "⚓", textB: "Be a ship captain" },
+        { a: "🦷", textA: "Be a dentist for sharks", b: "💈", textB: "Be a hairdresser for lions" },
+        { a: "🍦", textA: "Be an ice cream taste tester", b: "🧸", textB: "Be a toy tester" },
+        { a: "📰", textA: "Write for a newspaper", b: "📷", textB: "Take photos for a magazine" },
+        { a: "🎙️", textA: "Host your own podcast", b: "📹", textB: "Host your own TV show" },
+        { a: "👷", textA: "Build bridges", b: "🏛️", textB: "Dig up ancient treasure" },
+        { a: "🐕‍🦺", textA: "Train dogs", b: "🐬", textB: "Train dolphins" },
+        { a: "📖", textA: "Write a best-selling book", b: "🎞️", textB: "Direct a hit movie" },
+        { a: "🤴", textA: "Be royalty for a week", b: "🥷", textB: "Be a ninja for a week" },
+        { a: "🏴‍☠️", textA: "Be a pirate", b: "🤠", textB: "Be a cowboy" },
+        { a: "🧜", textA: "Be a mermaid or merman", b: "🧚", textB: "Be a fairy" },
+        { a: "🧛", textA: "Have a vampire for a neighbor", b: "🧟", textB: "Have a zombie for a neighbor" },
+        { a: "🐲", textA: "Hatch a dragon egg", b: "🔥", textB: "Hatch a phoenix egg" },
+        { a: "🧞", textA: "Get three wishes today", b: "🎂", textB: "Get one wish every birthday" },
+        { a: "🧹", textA: "Fly on a broomstick", b: "🪄", textB: "Fly on a magic carpet" },
+        { a: "🗝️", textA: "Find a key that opens any door", b: "🚪", textB: "Find a door that leads anywhere" },
+        { a: "🔮", textA: "See one day into the future", b: "📜", textB: "Know every secret from the past" },
+        { a: "🧝", textA: "Live with elves in the forest", b: "⛏️", textB: "Live with dwarves in a mountain" },
+        { a: "🦶", textA: "Be friends with Bigfoot", b: "🐉", textB: "Be friends with the Loch Ness Monster" },
+        { a: "👻", textA: "Have a funny ghost in your house", b: "👾", textB: "Have a tiny monster under your bed" },
+        { a: "🏰", textA: "Find a secret room in your house", b: "🌲", textB: "Find a secret path in the woods" },
+        { a: "🧪", textA: "Drink a potion that makes you giggle", b: "🫙", textB: "Drink a potion that makes you float" },
+        { a: "🌞", textA: "Have summer all year", b: "⛄", textB: "Have winter all year" },
+        { a: "🍂", textA: "Jump in a giant pile of leaves", b: "☔", textB: "Jump in a giant puddle" },
+        { a: "🌧️", textA: "Have it rain candy", b: "🌨️", textB: "Have it snow marshmallows" },
+        { a: "🌅", textA: "Watch the sunrise", b: "🌇", textB: "Watch the sunset" },
+        { a: "🏖️", textA: "Build a giant sandcastle", b: "☃️", textB: "Build a giant snowman" },
+        { a: "🌵", textA: "Hug a cactus wearing a thick coat", b: "🌹", textB: "Smell a flower that smells like feet" },
+        { a: "💧", textA: "Slide down a waterfall", b: "☁️", textB: "Bounce on a cloud" },
+        { a: "🎆", textA: "Watch fireworks every night", b: "🔥", textB: "Roast marshmallows every night" },
+        { a: "🌕", textA: "Have two moons in the sky", b: "☀️", textB: "Have two suns in the sky" },
+        { a: "🌱", textA: "Plant 1,000 trees", b: "🪸", textB: "Save a coral reef" },
+        { a: "🤝", textA: "Have one best friend forever", b: "👫", textB: "Make a new friend every day" },
+        { a: "💌", textA: "Get a letter in the mail every day", b: "📞", textB: "Get a call from a celebrity" },
+        { a: "👵", textA: "Meet your great-great-grandparents", b: "👶", textB: "Meet your great-great-grandchildren" },
+        { a: "👬", textA: "Have a twin", b: "🏘️", textB: "Live next door to your best friend" },
+        { a: "🤫", textA: "Know a great secret", b: "😂", textB: "Know the funniest joke in the world" },
+        { a: "💰", textA: "Find $100", b: "🎁", textB: "Give $100 to someone who needs it" },
+        { a: "🎟️", textA: "Get free movie tickets for life", b: "🎠", textB: "Get free theme park tickets for life" },
+        { a: "🛁", textA: "Take a bath in jelly", b: "🚿", textB: "Take a shower in lemonade" },
+        { a: "🧹", textA: "Clean your room every day", b: "🗑️", textB: "Take out the trash every day" },
+        { a: "🛌", textA: "Have a bed that is a trampoline", b: "🚗", textB: "Have a bed that is a race car" },
+        { a: "📱", textA: "Give up your phone or tablet for a week", b: "🍪", textB: "Give up dessert for a week" },
+        { a: "📚", textA: "Live in a library", b: "🧸", textB: "Live in a toy store" },
+        { a: "🤖", textA: "Have a robot best friend", b: "🦾", textB: "Have a robot arm that fetches snacks" },
+        { a: "⏰", textA: "Never have to sleep", b: "💤", textB: "Have amazing dreams every night" },
+        { a: "🏅", textA: "Be the fastest person in the world", b: "💡", textB: "Be the smartest person in the world" },
+        { a: "🗺️", textA: "Never get lost", b: "🔑", textB: "Never lose anything" },
+        { a: "🍄", textA: "Live in a mushroom house", b: "🎃", textB: "Live in a pumpkin house" },
+        { a: "🐻", textA: "Hibernate all winter like a bear", b: "🦢", textB: "Fly south for the winter like a bird" },
+        { a: "🥳", textA: "Have a surprise party thrown for you", b: "🤐", textB: "Plan a surprise party for a friend" },
       ];
 
       const REACTIONS = [
@@ -327,6 +674,27 @@
       ];
 
       const ROUND_SIZE = 10;
+      const INTRO_MS = 1800;
+      const ROUND_COLORS = [
+        "var(--fill-blue)",
+        "var(--fill-green)",
+        "var(--fill-pink)",
+        "#ffe14d",
+        "var(--fill-purple)",
+      ];
+
+      const panel = document.querySelector(".game-panel");
+      const introView = document.getElementById("round-intro");
+      const questionView = document.getElementById("question-view");
+      const endView = document.getElementById("end-view");
+      const roundNumber = document.getElementById("round-number");
+      const roundNote = document.getElementById("round-note");
+      const roundBadge = document.getElementById("round-badge");
+      const roundDots = document.getElementById("round-dots");
+      const endTitle = document.getElementById("end-title");
+      const endNote = document.getElementById("end-note");
+      const picksList = document.getElementById("picks");
+      const roundBtn = document.getElementById("round-btn");
 
       const progressEl = document.getElementById("progress");
       const questionEl = document.getElementById("question");
@@ -345,7 +713,11 @@
       const nextWrap = document.getElementById("next-wrap");
       const nextBtn = document.getElementById("next-btn");
 
+      let unseen = []; // questions not asked yet, so rounds never repeat until all are used
       let deck = [];
+      let picks = [];
+      let round = 0;
+      let introTimer = null;
       let currentIndex = 0;
       let answered = false;
 
@@ -358,9 +730,76 @@
         return copy;
       }
 
-      function resetRound() {
-        deck = shuffle(QUESTIONS.map(function (_, i) { return i; })).slice(0, ROUND_SIZE);
+      function showView(view) {
+        [introView, questionView, endView].forEach(function (v) {
+          v.hidden = v !== view;
+        });
+      }
+
+      function startRound() {
+        round++;
+        if (unseen.length < ROUND_SIZE) {
+          unseen = shuffle(QUESTIONS.map(function (_, i) { return i; }));
+        }
+        deck = unseen.splice(0, ROUND_SIZE);
+        picks = [];
         currentIndex = 0;
+
+        panel.style.setProperty("--round-color", ROUND_COLORS[(round - 1) % ROUND_COLORS.length]);
+        roundNumber.textContent = round;
+        roundNote.textContent = ROUND_SIZE + " new questions. Get ready!";
+        roundBadge.textContent = "Round " + round;
+        showView(introView);
+        if (round > 1) introView.focus();
+        introTimer = setTimeout(beginQuestions, INTRO_MS);
+      }
+
+      function beginQuestions() {
+        if (introTimer === null) return;
+        clearTimeout(introTimer);
+        introTimer = null;
+        const hadFocus = document.activeElement === introView;
+        showView(questionView);
+        showQuestion();
+        if (hadFocus) optionA.focus({ focusVisible: false });
+      }
+
+      function showDots() {
+        roundDots.textContent = "";
+        for (let i = 0; i < ROUND_SIZE; i++) {
+          const dot = document.createElement("span");
+          if (i < currentIndex) dot.className = "done";
+          if (i === currentIndex) dot.className = "now";
+          roundDots.appendChild(dot);
+        }
+      }
+
+      function showEnd() {
+        const allDone = unseen.length < ROUND_SIZE;
+        endTitle.textContent = allDone
+          ? "🏆 You answered every question!"
+          : "🎉 Round " + round + " complete!";
+        endNote.textContent = allDone
+          ? "That's all " + QUESTIONS.length + " of them! Here's what you picked this round:"
+          : "Here's what you picked:";
+
+        picksList.textContent = "";
+        picks.forEach(function (p) {
+          const li = document.createElement("li");
+          const emoji = document.createElement("span");
+          emoji.className = "emoji";
+          emoji.setAttribute("aria-hidden", "true");
+          emoji.textContent = p.emoji;
+          const text = document.createElement("span");
+          text.textContent = p.text;
+          li.append(emoji, text);
+          picksList.appendChild(li);
+        });
+
+        roundBtn.textContent = "Start round " + (round + 1);
+        showView(endView);
+        endTitle.focus({ preventScroll: true });
+        panel.scrollIntoView({ block: "start" });
       }
 
       function showQuestion() {
@@ -371,8 +810,9 @@
         progressEl.textContent =
           "Question " + (currentIndex + 1) + " of " + ROUND_SIZE;
         questionEl.textContent = "Would you rather…";
+        showDots();
         nextBtn.textContent =
-          currentIndex + 1 >= ROUND_SIZE ? "New round" : "Next question";
+          currentIndex + 1 >= ROUND_SIZE ? "See my picks" : "Next question";
 
         emojiA.textContent = q.a;
         emojiB.textContent = q.b;
@@ -397,6 +837,10 @@
 
         const chosen = choice === "a" ? optionA : optionB;
         const other = choice === "a" ? optionB : optionA;
+        const q = QUESTIONS[deck[currentIndex]];
+        picks.push(
+          choice === "a" ? { emoji: q.a, text: q.textA } : { emoji: q.b, text: q.textB }
+        );
         chosen.classList.add("chosen");
         other.classList.add("not-chosen");
 
@@ -420,19 +864,21 @@
 
       function nextQuestion() {
         if (currentIndex + 1 >= ROUND_SIZE) {
-          resetRound();
+          showEnd();
         } else {
           currentIndex++;
+          showQuestion();
         }
-        showQuestion();
       }
 
       optionA.addEventListener("click", () => pick("a"));
       optionB.addEventListener("click", () => pick("b"));
       nextBtn.addEventListener("click", nextQuestion);
 
-      resetRound();
-      showQuestion();
+      introView.addEventListener("click", beginQuestions);
+      roundBtn.addEventListener("click", startRound);
+
+      startRound();
     </script>
     <script src="../shared.js"></script>
   </body>

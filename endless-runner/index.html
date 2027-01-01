@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="endless-runner" data-motif="☁️⚽">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Endless Runner — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .main { max-width: 560px; }
       canvas {
-        border: 2px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         background: #060912;
         display: block;
         max-width: 100%;
@@ -30,8 +32,8 @@
         min-width: 120px;
         max-width: 180px;
         padding: 0.75rem 1rem;
-        border: 2px solid var(--neon-blue);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         background: var(--surface);
         color: var(--text);
         font-family: inherit;
@@ -40,7 +42,7 @@
         cursor: pointer;
       }
       .controls button:active { background: var(--surface-hover); }
-      .hint { font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+      .hint { font-size:1.02rem; color: var(--text-muted); text-align: center; }
     </style>
   </head>
   <body>
@@ -222,17 +224,19 @@
       }
 
       function drawGround() {
-        ctx.strokeStyle = "rgba(0, 217, 255, 0.35)";
-        ctx.lineWidth = 2;
+        ctx.fillStyle = "#7cbf3f";
+        ctx.fillRect(0, GROUND + 2, W, H - GROUND);
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(0, GROUND + 2);
         ctx.lineTo(W, GROUND + 2);
         ctx.stroke();
 
-        ctx.fillStyle = "rgba(0, 217, 255, 0.08)";
+        ctx.fillStyle = "#5b9a2a";
         var offset = (frame * speed) % 24;
         for (var x = -offset; x < W; x += 24) {
-          ctx.fillRect(x, GROUND + 4, 10, 3);
+          ctx.fillRect(x, GROUND + 9, 9, 3);
         }
       }
 
@@ -248,6 +252,9 @@
           ctx.lineTo(sx + eachW, GROUND);
           ctx.closePath();
           ctx.fill();
+          ctx.strokeStyle = "#000";
+          ctx.lineWidth = 3;
+          ctx.stroke();
         }
       }
 
@@ -256,12 +263,12 @@
         var headX = o.x + o.w / 2;
         var headY = footY - o.h + 14;
 
-        ctx.fillStyle = "#D9D9D9";
+        ctx.fillStyle = "#000000";
         ctx.beginPath();
         ctx.arc(headX, headY, 10, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = "#D9D9D9";
+        ctx.strokeStyle = "#000000";
         ctx.lineWidth = 4;
         ctx.lineCap = "round";
         ctx.beginPath();
@@ -292,20 +299,23 @@
         var cr = ballRadius();
         var cy = ballCenterY();
 
-        ctx.fillStyle = "#00D9FF";
+        ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.arc(ball.x, cy, cr, 0, Math.PI * 2);
         ctx.fill();
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 3;
+        ctx.stroke();
 
-        ctx.strokeStyle = "rgba(255,255,255,0.35)";
-        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(ball.x - cr * 0.3, cy - cr * 0.3, cr * 0.25, 0, Math.PI * 2);
         ctx.stroke();
       }
 
       function draw() {
-        ctx.fillStyle = "#060912";
+        ctx.fillStyle = "#b5e1ff";
         ctx.fillRect(0, 0, W, H);
         drawGround();
 
@@ -315,15 +325,16 @@
         });
 
         drawBall();
+        Retro.pixelate(ctx, 3);
 
         if (state === "idle") {
-          ctx.fillStyle = "rgba(255,255,255,0.85)";
-          ctx.font = "bold 16px system-ui, sans-serif";
+          ctx.fillStyle = "#000";
+          ctx.font = "bold 21px " + Retro.FONT;
           ctx.textAlign = "center";
           ctx.fillText("Press Space to start", W / 2, H / 2 - 10);
         } else if (state === "over") {
-          ctx.fillStyle = "rgba(255,45,170,0.9)";
-          ctx.font = "bold 20px system-ui, sans-serif";
+          ctx.fillStyle = "#000";
+          ctx.font = "bold 26px " + Retro.FONT;
           ctx.textAlign = "center";
           ctx.fillText("Game Over — Press Space", W / 2, H / 2 - 10);
         }
@@ -401,6 +412,7 @@
 
       resetGame();
       draw();
+      Retro.onFont(function () { if (state !== "playing") draw(); });
     </script>
     <script src="../shared.js"></script>
   </body>

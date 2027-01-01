@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="clicker" data-motif="🍪🥛">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cookie Clicker — Game Central</title>
     <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+    <link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../shared.css" />
+    <script src="../retro.js"></script>
     <style>
       .clicker-main {
         max-width: 520px;
@@ -15,12 +17,12 @@
       .cookie-btn {
         width: 180px;
         height: 180px;
-        border-radius: 50%;
-        border: 5px solid var(--neon-blue);
-        background: linear-gradient(145deg, #3d2817, #2a1a0e);
+        border-radius:0;
+        border: 5px solid var(--line);
+        background: var(--sky);
         font-size: 5rem;
         cursor: pointer;
-        box-shadow: 0 8px 24px rgba(0, 217, 255, 0.25);
+        box-shadow: 4px 4px 0 rgba(0,0,0,.25);
         transition: transform 0.08s ease;
         line-height: 1;
       }
@@ -53,7 +55,7 @@
         font-size: 1.1rem;
         font-weight: 700;
         color: var(--neon-purple);
-        border-bottom: 2px solid var(--neon-blue);
+        border-bottom: 2px solid var(--line);
         padding-bottom: 0.35rem;
       }
 
@@ -73,8 +75,8 @@
         justify-content: space-between;
         gap: 1rem;
         background: var(--surface-hover);
-        border: 2px solid var(--ocean);
-        border-radius: var(--radius);
+        border: 2px solid var(--line);
+        border-radius:0;
         padding: 0.85rem 1rem;
         flex-shrink: 0;
       }
@@ -85,12 +87,12 @@
       }
 
       .upgrade-info p {
-        font-size: 0.85rem;
+        font-size:1.02rem;
         color: var(--text-muted);
       }
 
       .upgrade-owned {
-        font-size: 0.85rem;
+        font-size:1.02rem;
         font-weight: 600;
         color: var(--jungle);
       }
@@ -98,7 +100,7 @@
       .upgrade .btn {
         flex-shrink: 0;
         padding: 0.5rem 1rem;
-        font-size: 0.85rem;
+        font-size:1.02rem;
       }
 
       .upgrade .btn:disabled {

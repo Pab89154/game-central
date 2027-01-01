@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="spin-a-dreidel" data-motif="🌀🪙">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Spin a Dreidel — Game Central</title>
 <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+<link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../shared.css" />
+<script src="../retro.js"></script>
 <style>
-  .dreidel{width:150px;height:150px;margin:0 auto;border-radius:22px;background:linear-gradient(145deg,#2b8fff,#7a3cff);display:flex;align-items:center;justify-content:center;font-size:5rem;font-weight:900;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.4);position:relative}
-  .dreidel::after{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:14px;height:26px;border-radius:6px;background:#ffd94d}
+  .dreidel{width:150px;height:150px;margin:0 auto;border-radius:0;background:#2f5fd0;border:4px solid #000;display:flex;align-items:center;justify-content:center;font-size:5rem;font-weight:900;color:#fff;box-shadow: 4px 4px 0 rgba(0,0,0,.25);position:relative}
+  .dreidel::after{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:14px;height:26px;border-radius:0;background:#ffd94d;border:3px solid #000}
   .dreidel.spinning{animation:spin .18s linear infinite}
   @keyframes spin{0%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.06)}100%{transform:rotate(-7deg) scale(1)}}
   .score-bar{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;font-weight:600;color:var(--text-muted)}
   .score-bar span{color:var(--neon-blue)}
   .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;width:min(100%,420px)}
-  .rule{background:var(--surface-hover);border-radius:var(--radius);padding:.6rem;text-align:center;font-weight:700}
-  .hint{color:var(--text-muted);font-size:.85rem;text-align:center}
+  .rule{background:var(--surface-hover);border-radius:0;padding:.6rem;text-align:center;font-weight:700}
+  .hint{color:var(--text-muted);font-size:1.02rem;text-align:center}
 </style>
 </head>
 <body>

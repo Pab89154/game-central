@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="minesweeper" data-motif="🌸💣">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Minesweeper — Game Central</title>
 <link rel="icon" type="image/png" sizes="256x256" href="../favicon.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=ios18" />
+<link rel="preload" href="../fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../shared.css" />
+<script src="../retro.js"></script>
 <style>
   .board{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;width:min(100%,380px);margin:0 auto}
-  .cell{aspect-ratio:1;border:2px solid var(--ocean);border-radius:8px;background:var(--surface-hover);color:var(--text);font-family:inherit;font-size:1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
-  .cell.open{background:#0d1220;border-color:rgba(255,255,255,.15);cursor:default}
-  .cell.mine{background:rgba(255,45,170,.25)}
-  .n1{color:#3ec6ff}.n2{color:#59d95e}.n3{color:#ff5a5a}.n4{color:#b07aff}.n5{color:#ffb340}.n6{color:#ff7ad9}.n7{color:#ffe14d}.n8{color:#fff}
+  .cell{aspect-ratio:1;border:2px solid var(--line);border-radius:0;background:var(--surface-hover);color:var(--text);font-family:inherit;font-size:1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;touch-action:manipulation}
+  .cell.open{background:#ffffff;border-color:rgba(0,0,0,.25);cursor:default}
+  .cell.mine{background:rgba(226,70,120,0.62)}
+  .n1{color:#1450c8}.n2{color:#24730f}.n3{color:#c41c2c}.n4{color:#6a1fa0}.n5{color:#8a3d00}.n6{color:#0c6470}.n7{color:#000}.n8{color:#555}
   .score-bar{display:flex;gap:1.25rem;flex-wrap:wrap;justify-content:center;font-weight:600;color:var(--text-muted)}
   .score-bar span{color:var(--neon-blue)}
-  .mode-btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple))}
-  .hint{color:var(--text-muted);font-size:.85rem;text-align:center}
+  .mode-btn[aria-pressed="true"]{background:var(--fill-pink)}
+  .hint{color:var(--text-muted);font-size:1.02rem;text-align:center}
 </style>
 </head>
 <body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-scene="home" data-motif="🕹️👾">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,7 +22,7 @@
     <meta name="twitter:description" content="Game Central — fun offline browser games: solitaire, trivia, runner, baking, puzzles, and more!" />
     <meta name="twitter:image" content="https://pab89154.github.io/game-central/og-image.jpg" />
     <meta name="twitter:image:alt" content="Game Central" />
-    <meta name="theme-color" content="#0a0e1a" />
+    <meta name="theme-color" content="#c9b8f7" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Game Central" />
@@ -30,7 +30,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=ios18" />
     <link rel="manifest" href="manifest.webmanifest" />
     <title>Game Central</title>
+    <link rel="preload" href="fonts/jersey-10.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="shared.css" />
+    <script src="retro.js"></script>
   </head>
   <body>
     <div class="app">
@@ -38,7 +40,7 @@
         <div class="header-brand">
           <img
             class="brand-logo"
-            src="logo.png"
+            src="retro/logo.png"
             alt="Game Central logo"
             width="72"
             height="72"
@@ -54,186 +56,193 @@
 
       <main class="main">
         <div class="game-grid">
-          <article class="game-card">
+          <article class="game-card" data-scene="tic-tac-toe">
             <div class="game-card-icon" aria-hidden="true">⭕</div>
             <h2>Tic-Tac-Toe</h2>
             <p>Play a friend or the AI. Get three in a row to win!</p>
             <a class="btn" href="tic-tac-toe/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="memory-match">
             <div class="game-card-icon" aria-hidden="true">🃏</div>
             <h2>Memory Match</h2>
             <p>Flip cards and find all the matching pairs.</p>
             <a class="btn" href="memory-match/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="snake">
             <div class="game-card-icon" aria-hidden="true">🐍</div>
             <h2>Snake</h2>
             <p>Eat the food, grow longer, and don't hit the walls!</p>
             <a class="btn" href="snake/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="clicker">
             <div class="game-card-icon" aria-hidden="true">🍪</div>
             <h2>Cookie Clicker</h2>
             <p>Click the cookie and buy upgrades to earn more!</p>
             <a class="btn" href="clicker/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="pixel-art">
             <div class="game-card-icon" aria-hidden="true">🎨</div>
             <h2>Pixel Art Creator</h2>
             <p>Draw your own pixel art and save it as a picture!</p>
             <a class="btn" href="pixel-art/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="would-you-rather">
             <div class="game-card-icon" aria-hidden="true">🤔</div>
             <h2>Would You Rather</h2>
             <p>Pick between two silly options and see how others voted!</p>
             <a class="btn" href="would-you-rather/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="sudoku">
             <div class="game-card-icon" aria-hidden="true">🔢</div>
             <h2>Sudoku</h2>
             <p>Fill the grid with numbers 1–9. Easy puzzles for beginners!</p>
             <a class="btn" href="sudoku/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="word-search">
             <div class="game-card-icon" aria-hidden="true">🔍</div>
             <h2>Word Search</h2>
             <p>Find hidden words about animals, space, and food!</p>
             <a class="btn" href="word-search/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="solitaire">
             <div class="game-card-icon" aria-hidden="true">🂡</div>
             <h2>Solitaire</h2>
             <p>Classic card game — stack cards Ace to King!</p>
             <a class="btn" href="solitaire/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="daily-trivia">
             <div class="game-card-icon" aria-hidden="true">❓</div>
             <h2>Daily Trivia</h2>
             <p>One new question every day. How long is your streak?</p>
             <a class="btn" href="daily-trivia/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="endless-runner">
             <div class="game-card-icon" aria-hidden="true">🏃</div>
             <h2>Endless Runner</h2>
             <p>Jump over obstacles and run as far as you can!</p>
             <a class="btn" href="endless-runner/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="baking">
             <div class="game-card-icon" aria-hidden="true">👨‍🍳</div>
             <h2>Creative Kitchen</h2>
             <p>Pick ingredients and mix recipes like a chef!</p>
             <a class="btn" href="baking/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="voice-changer">
             <div class="game-card-icon" aria-hidden="true">🎙️</div>
             <h2>Funny Voice Changer</h2>
             <p>Record your voice and make it sound like a chipmunk, robot, or alien!</p>
             <a class="btn" href="voice-changer/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="chess">
             <div class="game-card-icon" aria-hidden="true">♟️</div>
             <h2>Chess vs AI</h2>
             <p>Play as white and try to checkmate the computer!</p>
             <a class="btn" href="chess/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="tetris">
             <div class="game-card-icon" aria-hidden="true">🧱</div>
             <h2>Tetris</h2>
             <p>Stack blocks, clear lines, and beat your high score!</p>
             <a class="btn" href="tetris/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="infinite-craft">
             <div class="game-card-icon" aria-hidden="true">🧪</div>
             <h2>Infinite Craft</h2>
             <p>Mix Water, Fire, Wind, and Earth to discover new things!</p>
             <a class="btn" href="infinite-craft/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="driving-game">
             <div class="game-card-icon" aria-hidden="true">🚗</div>
             <h2>Driving Game</h2>
             <p>Dodge oil, trees, rocks and barricades. How far can you go?</p>
             <a class="btn" href="driving-game/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="color-tiles">
             <div class="game-card-icon" aria-hidden="true">🟨</div>
             <h2>Color Tiles</h2>
             <p>Tap groups of matching tiles to clear them and score big!</p>
             <a class="btn" href="color-tiles/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="block-breaker">
             <div class="game-card-icon" aria-hidden="true">🧱</div>
             <h2>Block Breaker</h2>
             <p>Bounce the ball and smash every block!</p>
             <a class="btn" href="block-breaker/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="spin-a-dreidel">
             <div class="game-card-icon" aria-hidden="true">🌀</div>
             <h2>Spin a Dreidel</h2>
             <p>Spin the dreidel, win coins, and empty the pot!</p>
             <a class="btn" href="spin-a-dreidel/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="fun-facts">
             <div class="game-card-icon" aria-hidden="true">💡</div>
             <h2>Fun Facts</h2>
             <p>Wow your friends with amazing facts!</p>
             <a class="btn" href="fun-facts/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="animal-sounds">
             <div class="game-card-icon" aria-hidden="true">🐱</div>
             <h2>Animal Sounds</h2>
             <p>Listen… which animal is that?</p>
             <a class="btn" href="animal-sounds/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="pac-man">
             <div class="game-card-icon" aria-hidden="true">🟡</div>
             <h2>PAC-MAN</h2>
             <p>Eat all the dots — don't let the ghosts catch you!</p>
             <a class="btn" href="pac-man/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="minesweeper">
             <div class="game-card-icon" aria-hidden="true">🌸</div>
             <h2>Minesweeper</h2>
             <p>Find the flowers — don't tap a mine!</p>
             <a class="btn" href="minesweeper/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="earth-day-quiz">
             <div class="game-card-icon" aria-hidden="true">🐞</div>
             <h2>Earth Day Quiz</h2>
             <p>How much do you know about our planet?</p>
             <a class="btn" href="earth-day-quiz/index.html">Play</a>
           </article>
 
-          <article class="game-card">
+          <article class="game-card" data-scene="emoji-kitchen">
             <div class="game-card-icon" aria-hidden="true">🥳</div>
             <h2>Emoji Kitchen</h2>
             <p>Mix two emojis and cook up something new!</p>
             <a class="btn" href="emoji-kitchen/index.html">Play</a>
+          </article>
+
+          <article class="game-card" data-scene="octopus">
+            <div class="game-card-icon" aria-hidden="true">🐙</div>
+            <h2>Octopus</h2>
+            <p>Grab the sunglasses, squirt ink, and dodge the sharks!</p>
+            <a class="btn" href="octopus/index.html">Play</a>
           </article>
         </div>
       </main>
